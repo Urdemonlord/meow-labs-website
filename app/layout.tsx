@@ -2,6 +2,7 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Geist, IBM_Plex_Mono, Instrument_Serif } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import CloudflareAnalytics from "../components/cloudflare-analytics"
 import { Suspense } from "react"
 import "./globals.css"
 import ClientComponents from "../components/client-components"
@@ -196,6 +197,7 @@ export default function RootLayout({
           </Suspense>
           <Suspense fallback={null}>{children}</Suspense>
           <Analytics />
+          <CloudflareAnalytics />
         </UiPreferencesProvider>
       </body>
     </html>
