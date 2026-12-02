@@ -7,11 +7,11 @@ export function proxy(request: NextRequest) {
   // 1. Content Security Policy (CSP) - Critical untuk prevent XSS
   const cspHeader = `
     default-src 'self';
-    script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com;
+    script-src 'self' 'unsafe-eval' 'unsafe-inline' https://static.cloudflareinsights.com https://va.vercel-scripts.com;
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-    img-src 'self' blob: data: https: https://www.googletagmanager.com https://www.google-analytics.com;
+    img-src 'self' blob: data: https:;
     font-src 'self' data: https://fonts.gstatic.com;
-    connect-src 'self' https://show-case-it-05.vercel.app https://www.google-analytics.com https://generativelanguage.googleapis.com https://api.whatsapp.com;
+    connect-src 'self' https://show-case-it-05.vercel.app https://generativelanguage.googleapis.com https://api.whatsapp.com https://cloudflareinsights.com;
     media-src 'self';
     object-src 'none';
     frame-src 'self';
