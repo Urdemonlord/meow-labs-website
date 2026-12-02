@@ -11,7 +11,7 @@ export function proxy(request: NextRequest) {
     style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
     img-src 'self' blob: data: https:;
     font-src 'self' data: https://fonts.gstatic.com;
-    connect-src 'self' https://show-case-it-05.vercel.app https://generativelanguage.googleapis.com https://api.whatsapp.com https://cloudflareinsights.com;
+    connect-src 'self' https://show-case-it-05.vercel.app https://generativelanguage.googleapis.com https://api.whatsapp.com;
     media-src 'self';
     object-src 'none';
     frame-src 'self';
