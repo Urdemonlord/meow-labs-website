@@ -31,7 +31,7 @@ const structuredData = {
   },
   "headline": "Strategi SEO Lokal untuk Bisnis di Semarang: Panduan Lengkap 2025",
   "description": "Panduan lengkap strategi SEO lokal terbaru untuk bisnis di Semarang yang membantu meningkatkan visibilitas online dan menarik pelanggan lokal.",
-  "image": "https://meowlabs.id/images/og-image.jpg",
+  "image": "https://meowlabs.id/images/og-image-20261212.jpg",
   "author": {
     "@type": "Organization",
     "name": "Meow Labs",

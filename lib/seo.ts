@@ -9,7 +9,7 @@ export const sharedOpenGraph = {
   siteName: "Meow Labs - Jasa Website Semarang",
   images: [
     {
-      url: "/images/og-image.jpg",
+      url: "/images/og-image-20261212.jpg",
       width: 1200,
       height: 630,
       alt: "MeowLabs: sistem AI, produk digital, dan software yang berguna",

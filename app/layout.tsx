@@ -102,7 +102,7 @@ export const metadata: Metadata = {
     title: "Meow Labs | AI Engineering, Produk Digital & Jasa Website",
     description:
       "Studio teknologi independen dari Semarang yang membangun sistem AI, produk digital, dan software yang berguna. Jasa website UMKM mulai Rp500 ribu.",
-    images: ["/images/og-image.jpg"],
+    images: ["/images/og-image-20261212.jpg"],
   },
   verification: {
     google: "89bed686282f82f4",

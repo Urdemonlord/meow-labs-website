@@ -31,7 +31,7 @@ const structuredData = {
   },
   "headline": "Website atau Aplikasi Mobile: Mana yang Tepat untuk Bisnis UMKM Anda?",
   "description": "Panduan lengkap membandingkan website dan aplikasi mobile untuk membantu UMKM memilih platform digital yang paling sesuai dengan kebutuhan bisnis mereka.",
-  "image": "https://meowlabs.id/images/og-image.jpg",
+  "image": "https://meowlabs.id/images/og-image-20261212.jpg",
   "author": {
     "@type": "Organization",
     "name": "Meow Labs",

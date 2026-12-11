@@ -32,7 +32,7 @@ const structuredData = {
   "@type": "Blog",
   "headline": "Blog Meow Labs - Tips & Artikel Web Development",
   "description": "Kumpulan artikel dan tips terbaru seputar pembuatan website, SEO, dan digital marketing dari Meow Labs Semarang.",
-  "image": "https://meowlabs.id/images/og-image.jpg",
+  "image": "https://meowlabs.id/images/og-image-20261212.jpg",
   "datePublished": "2025-09-29T08:00:00+07:00",
   "dateModified": "2025-10-01T10:00:00+07:00",
   "author": {
@@ -60,7 +60,7 @@ const structuredData = {
     {
       "@type": "BlogPosting",
       "headline": "10 Tren Website Development 2025 untuk UMKM di Indonesia",
-      "image": "https://meowlabs.id/images/og-image.jpg",
+      "image": "https://meowlabs.id/images/og-image-20261212.jpg",
       "datePublished": "2025-09-29T08:00:00+07:00",
       "dateModified": "2025-09-29T08:00:00+07:00",
       "author": {"@type": "Organization", "name": "Meow Labs"},
@@ -69,7 +69,7 @@ const structuredData = {
     {
       "@type": "BlogPosting",
       "headline": "Strategi SEO Lokal untuk Bisnis di Semarang: Panduan Lengkap 2025",
-      "image": "https://meowlabs.id/images/og-image.jpg",
+      "image": "https://meowlabs.id/images/og-image-20261212.jpg",
       "datePublished": "2025-09-20T08:00:00+07:00",
       "dateModified": "2025-09-20T08:00:00+07:00",
       "author": {"@type": "Organization", "name": "Meow Labs"},
@@ -78,7 +78,7 @@ const structuredData = {
     {
       "@type": "BlogPosting",
       "headline": "Website atau Aplikasi Mobile: Mana yang Tepat untuk Bisnis UMKM Anda?",
-      "image": "https://meowlabs.id/images/og-image.jpg",
+      "image": "https://meowlabs.id/images/og-image-20261212.jpg",
       "datePublished": "2025-09-15T08:00:00+07:00",
       "dateModified": "2025-09-15T08:00:00+07:00",
       "author": {"@type": "Organization", "name": "Meow Labs"},
