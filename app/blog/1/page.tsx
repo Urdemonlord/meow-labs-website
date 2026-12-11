@@ -31,7 +31,7 @@ const structuredData = {
   },
   "headline": "10 Tren Website Development 2025 untuk UMKM di Indonesia",
   "description": "Temukan 10 tren website development terbaru tahun 2025 untuk UMKM di Indonesia yang perlu Anda terapkan sekarang untuk tetap kompetitif.",
-  "image": "https://meowlabs.id/images/og-image.jpg",
+  "image": "https://meowlabs.id/images/og-image-20261212.jpg",
   "author": {
     "@type": "Organization",
     "name": "Meow Labs",
