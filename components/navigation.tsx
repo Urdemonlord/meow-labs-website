@@ -91,7 +91,11 @@ export function Navigation() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-[3px] bg-ink px-4 py-2.5 text-sm font-medium text-paper-light transition-colors hover:bg-ink/85 sm:inline-flex"
+            className={
+              pathname === "/"
+                ? "ml-underline hidden items-center gap-2 pb-0.5 text-sm font-medium text-ink sm:inline-flex"
+                : "hidden items-center gap-2 rounded-[3px] bg-ink px-4 py-2.5 text-sm font-medium text-paper-light transition-colors hover:bg-ink/85 sm:inline-flex"
+            }
           >
             Diskusikan Proyek
             <ArrowUpRight className="h-4 w-4" />
