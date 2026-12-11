@@ -73,15 +73,15 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
       return this.props.fallback || (
         <div className="py-20 text-center">
           <div className="container mx-auto px-4">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl font-bold text-ink mb-4">
               Oops! Terjadi Kesalahan
             </h2>
-            <p className="text-gray-600 mb-6">
+            <p className="text-ink-muted mb-6">
               Mohon maaf, terjadi kesalahan saat memuat konten ini. Silakan refresh halaman atau hubungi kami.
             </p>
             <button
               onClick={() => window.location.reload()}
-              className="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors"
+              className="bg-primary text-paper-light px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors"
             >
               Refresh Halaman
             </button>

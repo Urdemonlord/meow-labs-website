@@ -41,7 +41,7 @@ const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f2efe6",
+  themeColor: "#f7f7f2",
 }
 
 export const metadata: Metadata = {
@@ -127,8 +127,8 @@ export default function RootLayout({
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="msapplication-config" content="/browserconfig.xml" />
-        <meta name="msapplication-TileColor" content="#f2efe6" />
-        <meta name="theme-color" content="#f2efe6" />
+        <meta name="msapplication-TileColor" content="#f7f7f2" />
+        <meta name="theme-color" content="#f7f7f2" />
 
         <meta name="geo.region" content="ID-JT" />
         <meta name="geo.placename" content="Semarang" />

@@ -14,19 +14,23 @@ html {
 }
 
 :root {
-  /* Token desain MeowLabs: editorial technology studio. Nilai brand ada di
-     --paper s.d. --dark-muted; token shadcn di bawahnya memetakan ke sana
-     supaya komponen lama ikut berganti palet. */
-  --paper: #f2efe6;
-  --paper-light: #faf8f2;
-  --ink: #171916;
+  /* Token palet Meow Labs, terbatas dan tertulis. Nilai inti ikut kit
+     brand (paper, surface, sunk, ink, muted, border) persis DESIGN.md.
+     Tiga aksen induk situs ini forest, cobalt, vermilion, dipakai hemat
+     dan tidak ditambah aksen baru. Token shadcn di bawah memetakan ke
+     sini supaya komponen lama ikut palet yang sama. Pengecualian bernama:
+     palet gaya di /mockup adalah isi produk pemilih gaya, dan lib/iso
+     adalah kit anatomy vendored, dua-duanya bukan palet brand UI. */
+  --paper: #f7f7f2;
+  --paper-light: #ffffff;
+  --sunk: #edede5;
+  --ink: #16130f;
   --forest: #174c3c;
   --forest-dark: #0f3a2d;
   --cobalt: #315dcb;
   --vermilion: #e45b35;
-  /* Lebih gelap dari #77766F di design doc agar teks kecil lolos WCAG AA. */
-  --ink-muted: #5f5e58;
-  --rule: #d4d0c5;
+  --ink-muted: #5e5e58;
+  --rule: #e2e2da;
   --dark-surface: #222520;
   --dark-muted: #b4b6ac;
 
@@ -40,11 +44,11 @@ html {
   --primary-foreground: var(--paper-light);
   --secondary: var(--cobalt);
   --secondary-foreground: var(--paper-light);
-  --muted: #e8e4d9;
+  --muted: var(--sunk);
   --muted-foreground: var(--ink-muted);
-  --accent: #e8e4d9;
+  --accent: var(--sunk);
   --accent-foreground: var(--ink);
-  --destructive: #b83a1b;
+  --destructive: #9e2f2f;
   --destructive-foreground: var(--paper-light);
   --border: var(--rule);
   --input: var(--rule);
@@ -59,7 +63,7 @@ html {
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--ink);
   --sidebar-primary-foreground: var(--paper-light);
-  --sidebar-accent: #e8e4d9;
+  --sidebar-accent: var(--sunk);
   --sidebar-accent-foreground: var(--ink);
   --sidebar-border: var(--rule);
   --sidebar-ring: var(--ink);
@@ -72,6 +76,7 @@ html {
   --font-mono: var(--font-plex-mono);
   --color-paper: var(--paper);
   --color-paper-light: var(--paper-light);
+  --color-sunk: var(--sunk);
   --color-ink: var(--ink);
   --color-forest: var(--forest);
   --color-forest-dark: var(--forest-dark);
@@ -166,8 +171,8 @@ html {
 
 /* Grid pattern background */
 .grid-bg {
-  background-image: linear-gradient(rgba(23, 25, 22, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 25, 22, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(22, 19, 15, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 19, 15, 0.05) 1px, transparent 1px);
   background-size: 50px 50px;
 }
 

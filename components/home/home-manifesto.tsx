@@ -37,7 +37,7 @@ export function HomeManifesto() {
           </div>
           <div
             aria-hidden="true"
-            className="ml-float absolute -bottom-8 left-0 aspect-square w-28 rounded-full border-2 border-paper-light/60 bg-vermilion shadow-[4px_4px_0_0_rgba(250,248,242,0.35)] sm:w-36 lg:left-4"
+            className="ml-float absolute -bottom-8 left-0 aspect-square w-28 rounded-full border-2 border-paper-light/60 bg-vermilion shadow-[4px_4px_0_0_rgba(255,255,255,0.35)] sm:w-36 lg:left-4"
           />
           <PlusMark className="absolute right-0 top-[-1.5rem] h-6 w-6 text-paper-light/60" />
         </div>

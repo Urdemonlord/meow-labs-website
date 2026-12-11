@@ -22,7 +22,7 @@ export function HomeProcess() {
     <section className="relative isolate overflow-hidden bg-dark-surface text-paper-light">
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(rgba(250,248,242,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(250,248,242,0.06)_1px,transparent_1px)] [background-size:48px_48px]"
+        className="absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:48px_48px]"
       />
       <div className="ml-container ml-section grid gap-12 lg:grid-cols-12">
         <div className="ml-reveal lg:col-span-4">
