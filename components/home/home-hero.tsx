@@ -28,7 +28,7 @@ export function HomeHero() {
             </a>
             <a
               href="#layanan"
-              className="inline-flex items-center justify-center gap-2 rounded-[3px] border-2 border-ink px-5 py-3.5 font-medium text-ink shadow-[4px_4px_0_var(--ink)] transition-colors hover:bg-ink hover:text-paper-light"
+              className="inline-flex items-center justify-center gap-2 rounded-[3px] border border-ink/35 px-5 py-3.5 font-medium text-ink transition-colors hover:border-ink hover:bg-ink/5"
             >
               Lihat Layanan
             </a>
