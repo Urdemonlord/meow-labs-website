@@ -12,8 +12,8 @@ export function SocialMediaSection() {
     icon: platform.name === "TikTok" ? Music2 : Instagram,
     color:
       platform.name === "TikTok"
-        ? "from-cyan-500 to-primary"
-        : "from-pink-500 to-secondary",
+        ? "from-cobalt to-primary"
+        : "from-vermilion to-secondary",
   }))
 
   return (
@@ -42,7 +42,7 @@ export function SocialMediaSection() {
                     <div
                       className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r ${platform.color} transition-transform group-hover:scale-110`}
                     >
-                      <Icon className="h-6 w-6 text-white" />
+                      <Icon className="h-6 w-6 text-paper-light" />
                     </div>
                     <div className="min-w-0">
                       <h3 className="font-semibold text-foreground">{platform.name}</h3>

@@ -81,7 +81,7 @@ export function AsciiArt({ piece, label, caption, className }: AsciiArtProps) {
           <pre
             ref={preRef}
             aria-hidden="true"
-            className="m-0 font-mono leading-none text-[#e4e4e7]"
+            className="m-0 font-mono leading-none text-dark-muted"
             style={{ fontSize: fontSize || 12 }}
           />
         </div>

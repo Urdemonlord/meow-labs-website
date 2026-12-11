@@ -88,17 +88,17 @@ export function LiveChatWidget() {
             <Button
               onClick={() => setIsOpen(true)}
               size="lg"
-              className="rounded-full w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all duration-300 animate-pulse"
+              className="rounded-full w-16 h-16 bg-gradient-to-r from-cobalt to-forest hover:from-cobalt hover:to-forest-dark shadow-lg hover:shadow-xl transition-all duration-300 animate-pulse"
             >
               <MessageCircle className="h-8 w-8" />
             </Button>
             
             {/* Online indicator */}
-            <div className={`absolute -top-1 -right-1 w-5 h-5 rounded-full border-2 border-white ${isOnline ? 'bg-green-500' : 'bg-gray-400'}`}>
+            <div className={`absolute -top-1 -right-1 w-5 h-5 rounded-full border-2 border-paper-light ${isOnline ? 'bg-forest' : 'bg-ink-muted'}`}>
             </div>
 
             {/* Notification badge */}
-            <div className="absolute -top-2 -left-2 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold">
+            <div className="absolute -top-2 -left-2 bg-destructive text-paper-light text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold">
               1
             </div>
           </div>
@@ -113,14 +113,14 @@ export function LiveChatWidget() {
         <div className="fixed bottom-6 right-6 z-50 w-96 max-w-[calc(100vw-2rem)]">
           <Card className="shadow-2xl border-0 overflow-hidden">
             {/* Header */}
-            <CardHeader className="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4">
+            <CardHeader className="bg-gradient-to-r from-cobalt to-forest text-paper-light p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="relative">
-                    <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                    <div className="w-10 h-10 bg-paper-light/20 rounded-full flex items-center justify-center">
                       <MessageCircle className="h-5 w-5" />
                     </div>
-                    <div className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white ${isOnline ? 'bg-green-500' : 'bg-gray-400'}`}>
+                    <div className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-paper-light ${isOnline ? 'bg-forest' : 'bg-ink-muted'}`}>
                     </div>
                   </div>
                   <div>
@@ -128,12 +128,12 @@ export function LiveChatWidget() {
                     <div className="flex items-center gap-1 text-sm opacity-90">
                       {isOnline ? (
                         <>
-                          <div className="w-2 h-2 bg-green-300 rounded-full"></div>
+                          <div className="w-2 h-2 bg-forest rounded-full"></div>
                           <span>Online</span>
                         </>
                       ) : (
                         <>
-                          <div className="w-2 h-2 bg-gray-300 rounded-full"></div>
+                          <div className="w-2 h-2 bg-rule rounded-full"></div>
                           <span>Offline</span>
                         </>
                       )}
@@ -144,7 +144,7 @@ export function LiveChatWidget() {
                   variant="ghost"
                   size="sm"
                   onClick={() => setIsOpen(false)}
-                  className="text-white hover:bg-white/20 p-1"
+                  className="text-paper-light hover:bg-paper-light/20 p-1"
                 >
                   <X className="h-5 w-5" />
                 </Button>
@@ -162,8 +162,8 @@ export function LiveChatWidget() {
                     <div
                       className={`max-w-[80%] p-3 rounded-lg text-sm leading-relaxed whitespace-pre-line ${
                         message.isUser
-                          ? 'bg-primary text-white'
-                          : 'bg-gray-100 text-gray-900'
+                          ? 'bg-primary text-paper-light'
+                          : 'bg-sunk text-ink'
                       }`}
                     >
                       {message.text}
@@ -181,7 +181,7 @@ export function LiveChatWidget() {
               {/* Quick Replies */}
               {messages.length <= 2 && (
                 <div className="px-4 pb-3">
-                  <div className="text-xs text-gray-500 mb-2">Pertanyaan cepat:</div>
+                  <div className="text-xs text-ink-muted mb-2">Pertanyaan cepat:</div>
                   <div className="flex flex-wrap gap-2">
                     {quickReplies.map((reply, index) => (
                       <Button
@@ -199,7 +199,7 @@ export function LiveChatWidget() {
               )}
 
               {/* Input */}
-              <div className="p-4 border-t border-gray-100">
+              <div className="p-4 border-t border-rule">
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -207,7 +207,7 @@ export function LiveChatWidget() {
                     onChange={(e) => setNewMessage(e.target.value)}
                     onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
                     placeholder="Ketik pesan Anda..."
-                    className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary text-sm"
+                    className="flex-1 px-3 py-2 border border-rule rounded-lg focus:outline-none focus:border-primary text-sm"
                   />
                   <Button
                     onClick={handleSendMessage}
@@ -223,17 +223,17 @@ export function LiveChatWidget() {
               {/* Business Hours Notice */}
               {!isOnline && (
                 <div className="px-4 pb-4">
-                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3 text-sm">
-                    <div className="flex items-center gap-2 text-yellow-700 font-medium mb-1">
+                  <div className="bg-sunk border border-rule rounded-lg p-3 text-sm">
+                    <div className="flex items-center gap-2 text-ink font-medium mb-1">
                       <Clock className="h-4 w-4" />
                       Jam Operasional
                     </div>
-                    <div className="text-yellow-600">
+                    <div className="text-ink-muted">
                       Senin - Sabtu: 09:00 - 21:00 WIB
                       <br />
                       Minggu: 10:00 - 18:00 WIB
                     </div>
-                    <div className="mt-2 text-xs text-yellow-600">
+                    <div className="mt-2 text-xs text-ink-muted">
                       Untuk respon cepat di luar jam operasional, hubungi WhatsApp kami!
                     </div>
                   </div>
@@ -242,7 +242,7 @@ export function LiveChatWidget() {
 
               {/* Footer */}
               <div className="px-4 pb-3 text-center">
-                <div className="flex items-center justify-center gap-4 text-xs text-gray-500">
+                <div className="flex items-center justify-center gap-4 text-xs text-ink-muted">
                   <div className="flex items-center gap-1">
                     <Users className="h-3 w-3" />
                     <span>Tim Support</span>
