@@ -9,7 +9,7 @@ interface BrandLogoProps {
   preload?: boolean
 }
 
-// Logo MeowLabs: tanda kucing melingkar + wordmark huruf kecil (Geist medium).
+// Logo MeowLabs: tanda kucing melingkar + wordmark huruf kecil (Inter medium).
 // Tanda diambil dari file logo resmi; jangan digambar ulang atau diubah bentuknya.
 export function BrandLogo({ tone = "ink", size = 32, className = "", preload = false }: BrandLogoProps) {
   return (

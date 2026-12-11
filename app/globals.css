@@ -66,8 +66,9 @@ html {
 }
 
 @theme inline {
-  --font-sans: var(--font-geist);
-  --font-display: var(--font-instrument-serif);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-archivo);
+  --font-serif: var(--font-newsreader);
   --font-mono: var(--font-plex-mono);
   --color-paper: var(--paper);
   --color-paper-light: var(--paper-light);
@@ -371,7 +372,7 @@ html {
   margin-top: 2.4em;
   padding-top: 1.1em;
   border-top: 1px solid var(--rule);
-  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-family: var(--font-newsreader), Georgia, serif;
   font-size: clamp(1.75rem, 3vw, 2.25rem);
   line-height: 1.1;
   font-weight: 400;
