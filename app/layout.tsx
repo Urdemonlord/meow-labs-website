@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist, IBM_Plex_Mono, Instrument_Serif } from "next/font/google"
+import { Archivo, IBM_Plex_Mono, Inter, Newsreader } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import "./globals.css"
@@ -8,16 +8,25 @@ import ClientComponents from "../components/client-components"
 import { UiPreferencesProvider } from "../components/ui-preferences-provider"
 import { sharedOpenGraph } from "@/lib/seo"
 
-const geist = Geist({
+// Standar font kit Meow Labs (DESIGN.md): Inter UI, Archivo display,
+// Newsreader serif editorial, IBM Plex Mono label. Keputusan Arya
+// 12 Des 2026: live ikut kit tertulis.
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-inter",
 })
 
-const instrumentSerif = Instrument_Serif({
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["700", "800", "900"],
   style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-archivo",
+})
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
 })
 
 const plexMono = IBM_Plex_Mono({
@@ -208,7 +217,7 @@ export default function RootLayout({
         )}
       </head>
       <body
-        className={`${geist.variable} ${instrumentSerif.variable} ${plexMono.variable} font-sans antialiased`}
+        className={`${inter.variable} ${archivo.variable} ${newsreader.variable} ${plexMono.variable} font-sans antialiased`}
       >
         <UiPreferencesProvider>
           <Suspense fallback={null}>
