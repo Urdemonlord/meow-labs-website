@@ -10,7 +10,7 @@ import { labProjects } from "@/lib/lab"
 import { sharedOpenGraph } from "@/lib/seo"
 
 const description =
-  "Lab MeowLabs: produk kecil dan eksperimen di luar produk utama, dari studio 3D furniture sampai deteksi hama berbasis IoT."
+  "Lab MeowLabs: produk kecil dan eksperimen di luar produk utama, dari server lokal Herd dan workspace agent Paws sampai studio 3D furniture."
 
 export const metadata: Metadata = {
   title: "Lab MeowLabs: Produk Kecil dan Eksperimen | MeowLabs",
@@ -32,7 +32,7 @@ export default function LabPage() {
       <PageHeader
         eyebrow="Lab"
         title="Ide yang kami bangun sampai jalan."
-        intro="Di luar empat produk utama, kami terus membuat dan menguji ide. Sebagian tumbuh jadi produk, sebagian tetap eksperimen. Setiap proyek diberi label status yang jujur."
+        intro="Di luar delapan produk utama, kami terus membuat dan menguji ide. Sebagian tumbuh jadi produk, sebagian tetap eksperimen. Setiap proyek diberi label status yang jujur."
         breadcrumb={[{ label: "Beranda", href: "/" }, { label: "Lab" }]}
       >
         <Link href="/produk" className="inline-flex items-center gap-1 text-sm text-ink hover:underline">

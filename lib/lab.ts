@@ -1,6 +1,6 @@
 import type { ProductStatus } from "@/lib/products"
 
-// Produk kecil dan eksperimen MeowLabs di luar empat produk utama, untuk
+// Produk kecil dan eksperimen MeowLabs di luar delapan produk utama, untuk
 // halaman /lab. Label status harus jujur: "Beta" bila situsnya sendiri
 // menyebut beta atau datanya masih sedikit, "Eksperimen" untuk prototipe
 // dan demo.
@@ -16,6 +16,54 @@ export interface LabProject {
 }
 
 export const labProjects: LabProject[] = [
+  {
+    slug: "herd",
+    name: "Universal Herd",
+    url: "https://github.com/Urdemonlord/universal-herd",
+    status: "Tersedia",
+    tagline: "Server lokal PHP, Node, dan Python",
+    description:
+      "Aplikasi desktop open source untuk menjalankan proyek PHP, Node, dan Python dari satu kontrol, lengkap dengan database, mail, dan share tunnel.",
+    image: "/lab/herd.webp",
+  },
+  {
+    slug: "paws",
+    name: "Paws",
+    url: "https://paws.meowlabs.id/",
+    status: "Beta",
+    tagline: "Ruang kerja untuk agent AI",
+    description:
+      "Workspace untuk menjalankan dan mengawasi agent AI dari akun AI Anda sendiri, dengan board, tugas, dan notifikasi.",
+    image: "/lab/paws.webp",
+  },
+  {
+    slug: "aksaria",
+    name: "Aksaria",
+    url: "https://aksaria.meowlabs.id/",
+    status: "Beta",
+    tagline: "Belajar bahasa untuk kerja",
+    description:
+      "Latihan Mandarin HSK 1, Inggris A1, dan simulasi wawancara kerja serta mensetsu, dalam Bahasa Indonesia.",
+    image: "/lab/aksaria.webp",
+  },
+  {
+    slug: "ai-wrapped",
+    name: "AI Wrapped",
+    url: "https://aiwrapped.meowlabs.id/",
+    status: "Tersedia",
+    tagline: "Statistik pemakaian AI Anda",
+    description: "Lihat ringkasan pemakaian AI Anda dari 13 sumber, lewat web atau CLI open source di npm.",
+    image: "/lab/ai-wrapped.webp",
+  },
+  {
+    slug: "nota",
+    name: "Nota",
+    url: "https://nota.meowlabs.id/",
+    status: "Tersedia",
+    tagline: "Nota dan invoice dari browser",
+    description: "Buat nota dan invoice dari template siap pakai, langsung di browser.",
+    image: "/lab/nota.webp",
+  },
   {
     slug: "furnirender",
     name: "FurniRender",

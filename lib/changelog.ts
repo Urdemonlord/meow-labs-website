@@ -1,4 +1,5 @@
-import { products, type Product } from "@/lib/products"
+import { productHref, products, type Product } from "@/lib/products"
+import { labProjects } from "@/lib/lab"
 
 // Catatan rilis untuk /changelog dan section "Yang baru" di homepage.
 // Setiap entri harus berasal dari rilis yang sudah live, dengan tanggal
@@ -7,7 +8,7 @@ import { products, type Product } from "@/lib/products"
 export interface ChangelogEntry {
   // Tanggal rilis, format YYYY-MM-DD.
   date: string
-  // Slug produk dari lib/products, atau "website" untuk meowlabs.id.
+  // Slug produk dari lib/products atau lib/lab, atau "website".
   product: string
   title: string
   summary: string
@@ -15,6 +16,57 @@ export interface ChangelogEntry {
 }
 
 export const changelog: ChangelogEntry[] = [
+  {
+    date: "2026-12-12",
+    product: "herd",
+    title: "Universal Herd v0.5.0",
+    summary:
+      "Rilis terbaru server lokal open source kami. Herd kini menjalankan proyek PHP, Node, dan Python dari satu kontrol.",
+    items: [
+      "Serve Node dan Python, di samping PHP dan Laravel.",
+      "Meilisearch dan penyimpanan S3 lokal untuk proyek Laravel.",
+      "Share tunnel lewat Cloudflare dan Expose.",
+    ],
+  },
+  {
+    date: "2026-12-12",
+    product: "ordo",
+    title: "Ordo jalan di toko percontohan",
+    summary:
+      "Kasir toko emas kami kini punya profil toko di server dan sinkron antarperangkat, diuji langsung di HP kasir.",
+    items: [
+      "Scan barcode lewat kamera dan scanner fisik mode keyboard.",
+      "Tampilan tablet: produk dan keranjang berdampingan.",
+      "Nota per kadar dan gram yang muat di layar HP.",
+    ],
+  },
+  {
+    date: "2026-12-11",
+    product: "antithesa",
+    title: "ANTITHESA kembali live",
+    summary:
+      "Pengujian keamanan dengan agent AI kembali jalan, dengan harga paket yang sama antara halaman depan dan billing.",
+    items: ["Basic Rp99 ribu, Pro Rp299 ribu, Instansi Rp999 ribu per bulan."],
+  },
+  {
+    date: "2026-12-10",
+    product: "kirana",
+    title: "Data formasi CPNS diperbarui",
+    summary: "Data formasi di Kirana diperbarui ke rilis terbaru instansi, 28.683 baris formasi.",
+  },
+  {
+    date: "2026-12-07",
+    product: "aksaria",
+    title: "Inggris A1 dan latihan wawancara",
+    summary:
+      "Aksaria menambah track Inggris A1 dan simulasi wawancara kerja serta mensetsu, di samping Mandarin HSK 1.",
+  },
+  {
+    date: "2026-11-23",
+    product: "meowlabs-ai",
+    title: "Mode video di meowlabs ai",
+    summary: "Selain aplikasi web, meowlabs ai kini punya mode video yang bisa dibuka dari halaman /video.",
+  },
   {
     date: "2026-10-29",
     product: "website",
@@ -101,6 +153,17 @@ export function changelogProduct(entry: ChangelogEntry): Product | undefined {
   return products.find((product) => product.slug === entry.product)
 }
 
+// Tautan "Buka ..." untuk entri produk utama dan lab. Entri website
+// tidak punya tautan keluar.
+export function changelogEntryLink(entry: ChangelogEntry) {
+  const product = changelogProduct(entry)
+  if (product) return { name: product.name, href: productHref(product, "changelog") }
+  const lab = labProjects.find((project) => project.slug === entry.product)
+  if (lab) return { name: lab.name, href: lab.url }
+  return undefined
+}
+
 export function changelogProductName(entry: ChangelogEntry) {
-  return changelogProduct(entry)?.name ?? "meowlabs.id"
+  const lab = labProjects.find((project) => project.slug === entry.product)
+  return changelogProduct(entry)?.name ?? lab?.name ?? "meowlabs.id"
 }

@@ -6,15 +6,14 @@ import { PageHeader } from "@/components/editorial"
 import {
   changelog,
   changelogEntryId,
-  changelogProduct,
+  changelogEntryLink,
   changelogProductName,
   formatChangelogDate,
 } from "@/lib/changelog"
-import { productHref } from "@/lib/products"
 import { sharedOpenGraph } from "@/lib/seo"
 
 const description =
-  "Catatan rilis MeowLabs: pembaruan meowlabs ai, MeowLabs Academy, TOEFL MeowLabs, GenCV, dan website meowlabs.id."
+  "Catatan rilis MeowLabs: pembaruan produk, lab, dan website meowlabs.id. Hanya yang sudah live."
 
 export const metadata: Metadata = {
   title: "Changelog: Yang Baru dari MeowLabs | MeowLabs",
@@ -43,7 +42,7 @@ export default function ChangelogPage() {
       <section>
         <ol className="ml-container py-8 sm:py-12">
           {changelog.map((entry) => {
-            const product = changelogProduct(entry)
+            const link = changelogEntryLink(entry)
             return (
               <li
                 key={changelogEntryId(entry)}
@@ -73,14 +72,14 @@ export default function ChangelogPage() {
                       ))}
                     </ul>
                   )}
-                  {product && (
+                  {link && (
                     <a
-                      href={productHref(product, "changelog")}
+                      href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-6 inline-flex items-center gap-1 text-sm text-ink hover:underline"
                     >
-                      Buka {product.name}
+                      Buka {link.name}
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
                   )}

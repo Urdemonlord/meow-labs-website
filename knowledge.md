@@ -129,12 +129,17 @@ Domain .web.id, .my.id, dan .biz.id tersedia mulai Rp3.000. Ketersediaan nama do
 
 ## Produk MeowLabs
 
-Daftar produk ada di https://meowlabs.id/produk. Jika ditanya produk yang tidak ada di daftar ini (termasuk MeowLabs POS, MeowPloy, Workspace, Clipper, atau SidangAI yang sudah tidak ditawarkan), jangan mengarang; arahkan ke admin via WhatsApp.
+Daftar produk ada di https://meowlabs.id/produk, produk kecil dan eksperimen ada di https://meowlabs.id/lab. Jika ditanya produk yang tidak ada di daftar ini (termasuk MeowPloy, Workspace, Clipper, atau SidangAI yang sudah tidak ditawarkan), jangan mengarang; arahkan ke admin via WhatsApp.
 
 - **meowlabs ai** (https://ai.meowlabs.id): ceritakan ide aplikasi, AI menyusun kode yang langsung jalan lengkap dengan preview.
+- **Ordo** (https://pos.meowlabs.id): aplikasi kasir toko emas, status Beta dan sedang diuji di toko percontohan. Harga belum final, arahkan ke admin.
+- **IRIS** (https://mail.meowlabs.id): webmail open source buatan MeowLabs, dipasang bersama mail server Stalwart di VPS pelanggan. Tanpa biaya per user, mailbox hingga 75 akun.
+- **Kirana** (https://kirana.meowlabs.id): latihan soal CPNS model CAT, 220 soal dan simulasi 110 soal dalam 100 menit.
+- **ANTITHESA** (https://antithesa.meowlabs.id): pengujian keamanan web, API, dan infrastruktur dengan agent AI. Paket mulai Rp99 ribu per bulan.
 - **MeowLabs Academy** (https://academy.meowlabs.id): platform belajar teknologi dari Meow Labs berisi kursus, dokumentasi, dan proyek nyata.
 - **TOEFL MeowLabs** (https://toefl.meowlabs.id): latihan TOEFL ITP gratis dengan 450 soal, simulasi penuh berwaktu, dan bisa dipakai offline.
 - **GenCV** (https://gencv.meowlabs.id): bikin CV ramah ATS dengan bantuan AI, cocokkan dengan lowongan, lalu ekspor ke PDF atau DOCX.
+- **Lab** (https://meowlabs.id/lab): Universal Herd, Paws, Aksaria, AI Wrapped, Nota, dan eksperimen lain.
 
 ## Biaya Perpanjangan
 

@@ -32,6 +32,46 @@ export const products: Product[] = [
     pattern: "grid",
   },
   {
+    slug: "ordo",
+    name: "Ordo",
+    url: "https://pos.meowlabs.id/",
+    status: "Beta",
+    tagline: "Kasir untuk toko emas",
+    description:
+      "Aplikasi kasir toko emas: stok per kadar dan gram, nota, buyback, scan barcode, dan sinkron antarperangkat. Sedang diuji di toko percontohan.",
+    pattern: "bars",
+  },
+  {
+    slug: "iris",
+    name: "IRIS",
+    url: "https://mail.meowlabs.id/",
+    status: "Tersedia",
+    tagline: "Email bisnis di server sendiri",
+    description:
+      "Webmail open source buatan MeowLabs, dipasang bersama mail server Stalwart di VPS Anda. Tanpa biaya per user, mailbox hingga 75 akun.",
+    pattern: "rings",
+  },
+  {
+    slug: "kirana",
+    name: "Kirana",
+    url: "https://kirana.meowlabs.id/",
+    status: "Tersedia",
+    tagline: "Latihan CAT CPNS",
+    description:
+      "Latihan soal CPNS model CAT: 220 soal, simulasi 110 soal dalam 100 menit, dan data formasi yang diperbarui.",
+    pattern: "dots",
+  },
+  {
+    slug: "antithesa",
+    name: "ANTITHESA",
+    url: "https://antithesa.meowlabs.id/",
+    status: "Tersedia",
+    tagline: "Uji keamanan dengan agent AI",
+    description:
+      "Agent AI menguji web, API, dan infrastruktur milik Anda, lalu melaporkan celah yang terbukti beserta buktinya. Mulai Rp99 ribu per bulan.",
+    pattern: "grid",
+  },
+  {
     slug: "academy",
     name: "MeowLabs Academy",
     url: "https://academy.meowlabs.id/",
