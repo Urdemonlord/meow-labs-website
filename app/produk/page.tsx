@@ -10,10 +10,10 @@ import { sharedOpenGraph } from "@/lib/seo"
 import { buildWhatsAppUrl } from "@/lib/whatsapp"
 
 const description =
-  "Produk yang dibangun dan dijalankan MeowLabs: meowlabs ai, MeowLabs Academy, TOEFL MeowLabs, dan GenCV."
+  "Produk yang dibangun dan dijalankan MeowLabs: meowlabs ai, Ordo, IRIS, Kirana, ANTITHESA, Academy, TOEFL, dan GenCV."
 
 export const metadata: Metadata = {
-  title: "Produk MeowLabs: meowlabs ai, Academy, TOEFL & GenCV | MeowLabs",
+  title: "Produk MeowLabs: Ordo, IRIS, Kirana, ANTITHESA dan Lainnya | MeowLabs",
   description,
   alternates: { canonical: "/produk" },
   openGraph: {
@@ -91,7 +91,7 @@ export default function ProdukPage() {
             </article>
           ))}
           <p className="border-t border-rule py-10 text-ink-muted">
-            Selain empat produk ini, ada produk kecil dan eksperimen lain di{" "}
+            Selain delapan produk ini, ada produk kecil dan eksperimen lain di{" "}
             <Link href="/lab" className="text-ink underline underline-offset-4">
               Lab MeowLabs
             </Link>
