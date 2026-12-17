@@ -52,7 +52,7 @@ export function HomeHero() {
                 className="ml-settle object-cover"
               />
               <Image
-                src="/brand/meowlabs-mark-paper.webp"
+                src="/brand/meowlabs-mark-santa-paper.webp"
                 alt=""
                 width={96}
                 height={96}
