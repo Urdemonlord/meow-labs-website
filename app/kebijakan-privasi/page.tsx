@@ -48,8 +48,7 @@ export default function PrivacyPolicyPage() {
             </LegalBlock>
 
             <LegalBlock title="4. Cookie dan Analitik">
-              Website ini dapat menggunakan cookie dan analitik untuk memahami performa halaman dan pengalaman
-              pengguna. Anda dapat mengatur browser untuk menolak cookie, namun beberapa fitur mungkin tidak optimal.
+              Sejak migrasi analitik, website ini memakai Cloudflare Web Analytics yang tanpa cookie (cookieless) dan tidak mengumpulkan data pribadi Anda, hanya untuk memahami performa halaman. Satu-satunya cookie yang dapat dipakai situs ini adalah cookie keamanan CSRF yang strictly necessary saat Anda mengirim formulir, dan cookie itu tidak dipakai untuk pelacakan. Karena itu situs ini tidak menampilkan banner persetujuan cookie.
             </LegalBlock>
 
             <LegalBlock title="5. Layanan Pihak Ketiga">
