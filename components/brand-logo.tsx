@@ -22,7 +22,7 @@ export function BrandLogo({ tone = "ink", size = 32, className = "", preload = f
         height={size}
         preload={preload}
       />
-      <span className="font-sans font-medium tracking-tight" style={{ fontSize: size * 0.72 }}>
+      <span className="font-display font-semibold tracking-[-0.02em]" style={{ fontSize: size * 0.72 }}>
         meowlabs
       </span>
     </span>
