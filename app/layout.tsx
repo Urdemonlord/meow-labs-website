@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import "./globals.css"
 import ClientComponents from "../components/client-components"
+import { Snowfall } from "../components/snowfall"
 import { UiPreferencesProvider } from "../components/ui-preferences-provider"
 import { sharedOpenGraph } from "@/lib/seo"
 
@@ -52,13 +53,13 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", type: "image/x-icon" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
-      { url: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png" },
+      { url: "/favicon-santa-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-santa-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/android-chrome-santa-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/android-chrome-santa-512x512.png", sizes: "512x512", type: "image/png" },
     ],
     shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    apple: "/apple-touch-icon-santa.png",
   },
   keywords: [
     "jasa pembuatan website murah",
@@ -121,9 +122,9 @@ export default function RootLayout({
 
         {/* Favicon support */}
         <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-santa-16x16.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-santa-32x32.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-santa.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="msapplication-config" content="/browserconfig.xml" />
         <meta name="msapplication-TileColor" content="#f7f7f2" />
@@ -200,6 +201,7 @@ export default function RootLayout({
         className={`${inter.variable} ${archivo.variable} ${newsreader.variable} ${plexMono.variable} font-sans antialiased`}
       >
         <UiPreferencesProvider>
+          <Snowfall />
           <Suspense fallback={null}>
             <ClientComponents />
           </Suspense>
