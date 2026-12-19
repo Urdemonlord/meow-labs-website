@@ -1,4 +1,4 @@
-# APP-MAP — meowlabs.id website
+# APP-MAP: meowlabs.id website
 
 Dibuat: 19 Desember 2026
 Checkout: `~/workspace/meowlabs-santa-web`
