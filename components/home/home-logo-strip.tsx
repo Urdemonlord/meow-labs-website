@@ -10,7 +10,7 @@ import { clientLogos } from "@/lib/client-logos"
 // layar dan dari tampilan reduced-motion.
 function LogoList({ duplicate = false }: { duplicate?: boolean }) {
   return (
-    <ul aria-hidden={duplicate || undefined} className={`flex shrink-0 items-center ${duplicate ? "ml-marquee-dup" : ""}`}>
+    <ul aria-hidden={duplicate || undefined} className={`ml-marquee-list flex shrink-0 items-center ${duplicate ? "ml-marquee-dup" : ""}`}>
       {clientLogos.map((client) => (
         <li key={client.name} className="flex h-10 w-32 shrink-0 items-center justify-center px-3 sm:w-36">
           <Image
@@ -34,7 +34,9 @@ export function HomeLogoStrip() {
         <p id="logo-strip-label" className="ml-label shrink-0 text-ink-muted">
           Dipercaya oleh
         </p>
-        <div className="ml-marquee min-w-0 flex-1 overflow-hidden">
+        {/* Bisa difokus keyboard supaya marquee berhenti saat fokus di sini,
+            sama seperti hover dan sentuh di globals.css. */}
+        <div tabIndex={0} aria-label="Logo klien. Fokus di sini menjeda gerakan logo." className="ml-marquee min-w-0 flex-1 overflow-hidden">
           <div className="ml-marquee-track flex w-max">
             <LogoList />
             <LogoList duplicate />
