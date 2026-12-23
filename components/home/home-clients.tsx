@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { WorkCard } from "@/components/work-card"
 import { featuredWorks } from "@/lib/works"
+import { CountUp } from "./count-up"
 
 // Logo klien tampil di strip bawah hero; section ini menonjolkan jangkauan
 // klien lewat peta dan beberapa karya pilihan.
@@ -15,7 +16,9 @@ export function HomeClients() {
             <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1] text-ink">
               Dipercaya UMKM, institusi, dan perusahaan.
             </h2>
-            <p className="mt-6 text-ink-muted">Lebih dari 30 website klien sudah online.</p>
+            <p className="mt-6 text-ink-muted">
+              Lebih dari <CountUp value={30} /> website klien sudah online.
+            </p>
           </div>
           <figure className="lg:col-span-8">
             <div className="relative aspect-[3/1] overflow-hidden rounded-[4px] border-2 border-ink bg-vermilion shadow-[6px_6px_0_var(--ink)]">

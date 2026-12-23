@@ -339,6 +339,38 @@ html {
   }
 }
 
+/* Marquee logo klien: berjalan pelan satu arah, berhenti saat hover,
+   fokus, atau disentuh. Daftar kedua adalah salinan loop. Untuk
+   prefers-reduced-motion tidak ada animasi dan salinan disembunyikan,
+   logo tampil diam dan membungkus seperti grid biasa. */
+@keyframes ml-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ml-marquee-track {
+    animation: ml-marquee 42s linear infinite;
+  }
+  .ml-marquee:hover .ml-marquee-track,
+  .ml-marquee:focus-within .ml-marquee-track,
+  .ml-marquee:active .ml-marquee-track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ml-marquee {
+    overflow: visible;
+  }
+  .ml-marquee-track {
+    width: auto;
+    flex-wrap: wrap;
+  }
+  .ml-marquee-dup {
+    display: none;
+  }
+}
+
 /* Garis bawah tautan navigasi yang memanjang saat hover/fokus. Memakai
    transform scaleX agar dijalankan compositor, bukan repaint per frame. */
 .ml-underline {
