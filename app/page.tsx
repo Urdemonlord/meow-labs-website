@@ -3,6 +3,7 @@ import { Navigation } from "@/components/navigation"
 import { HomeHero } from "@/components/home/home-hero"
 import { HomeLogoStrip } from "@/components/home/home-logo-strip"
 import { HomeManifesto } from "@/components/home/home-manifesto"
+import { HomeFounder } from "@/components/home/home-founder"
 import { HomeCapabilities } from "@/components/home/home-capabilities"
 import { HomeProducts } from "@/components/home/home-products"
 import { HomeChangelog } from "@/components/home/home-changelog"
@@ -23,6 +24,7 @@ export default function HomePage() {
       <HomeHero />
       <HomeLogoStrip />
       <HomeManifesto />
+      <HomeFounder />
       <HomeCapabilities />
       <HomeProducts />
       <HomeChangelog />

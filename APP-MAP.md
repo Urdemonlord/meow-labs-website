@@ -6,7 +6,7 @@ Situs penuh Next.js, commit 17 Desember 2026 (Santa/salju, wordmark Archivo 600)
 
 | Layar/Route | Seksi/tombol utama | File pemilik |
 |---|---|---|
-| `/` Beranda | Hero, logo strip, manifesto, capabilities, products, changelog, process, clients, notes, CTA | `app/page.tsx` |
+| `/` Beranda | Hero, logo strip, manifesto, pendiri, capabilities, products, changelog, process, clients, notes, CTA | `app/page.tsx` |
 | `/#layanan` Layanan | Seksi layanan di beranda | `components/home/home-capabilities.tsx` |
 | `/produk` Produk | Daftar produk MeowLabs, Diskusikan Proyek | `app/produk/page.tsx` |
 | `/agen` Agen AI | Tim AI untuk website dan aplikasi | `app/agen/page.tsx` |
@@ -26,7 +26,7 @@ Situs penuh Next.js, commit 17 Desember 2026 (Santa/salju, wordmark Archivo 600)
 | `/syarat-ketentuan` | Syarat dan ketentuan | `app/syarat-ketentuan/page.tsx` |
 | Route tak dikenal | Halaman 404 | `app/not-found.tsx` |
 
-Komponen beranda di `components/home/home-hero.tsx`, `components/home/home-logo-strip.tsx`, `components/home/home-manifesto.tsx`, `components/home/home-products.tsx`, `components/home/home-changelog.tsx`, `components/home/home-process.tsx`, `components/home/home-clients.tsx`, `components/home/home-notes.tsx`, `components/home/home-cta.tsx`. Konten halaman: `components/about-page-content.tsx`, `components/agents-page-content.tsx`, `components/chatbot-page-content.tsx`, `components/mockup-page-content.tsx`, `components/service-page.tsx`. Chat melayang: `components/working-floating-chat.tsx`, WhatsApp: `components/whatsapp-widget.tsx`.
+Komponen beranda di `components/home/home-hero.tsx`, `components/home/home-logo-strip.tsx`, `components/home/home-manifesto.tsx`, `components/home/home-founder.tsx`, `components/home/home-products.tsx`, `components/home/home-changelog.tsx`, `components/home/home-process.tsx`, `components/home/home-clients.tsx`, `components/home/home-notes.tsx`, `components/home/home-cta.tsx`. Konten halaman: `components/about-page-content.tsx`, `components/agents-page-content.tsx`, `components/chatbot-page-content.tsx`, `components/mockup-page-content.tsx`, `components/service-page.tsx`. Chat melayang: `components/working-floating-chat.tsx`, WhatsApp: `components/whatsapp-widget.tsx`.
 
 ## Backend/API
 
