@@ -18,7 +18,8 @@ export function ProcessFigure() {
             Meja proses
           </span>
           <span className="iso-plate-corner" data-corner="hint">
-            Arahkan kursor untuk menggeser
+            <span className="sm:hidden">Ketuk untuk menggeser tahap</span>
+            <span className="hidden sm:inline">Arahkan kursor untuk menggeser</span>
           </span>
           <span className="iso-plate-corner" data-corner="readout" data-process-readout>
             01 / 04 · {processStages[0]} · 25%
