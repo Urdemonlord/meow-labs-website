@@ -199,7 +199,11 @@ html {
   padding-block: clamp(64px, 9vw, 128px);
 }
 
-.ml-eyebrow {
+/* Eyebrow section beranda dibatasi dua (hero dan pendiri) sesudah audit
+   20 tanda slop 24 Des 2026. ml-label untuk chip, harga, dan metadata
+   mono yang bukan eyebrow. */
+.ml-eyebrow,
+.ml-label {
   font-family: var(--font-plex-mono), ui-monospace, monospace;
   font-size: 0.75rem;
   letter-spacing: 0.08em;

@@ -8,7 +8,7 @@ export function HomeHero() {
     <section id="home" className="relative overflow-hidden border-b border-rule">
       <div className="ml-container grid items-center gap-14 py-14 lg:grid-cols-12 lg:gap-8 lg:py-24">
         <div className="lg:col-span-6">
-          <p className="ml-eyebrow ml-rise text-ink-muted">01 // Studio teknologi independen</p>
+          <p className="ml-eyebrow ml-rise text-ink-muted">Studio teknologi independen</p>
           <h1 className="ml-lift mt-6 font-display [--ml-delay:80ms] text-[clamp(2.75rem,6.4vw,5.25rem)] leading-[0.95] tracking-tight text-ink">
             Kami membangun teknologi untuk Indonesia yang <em className="text-forest">lebih maju.</em>
           </h1>
@@ -33,7 +33,7 @@ export function HomeHero() {
               Lihat Layanan
             </a>
           </div>
-          <p className="ml-eyebrow ml-rise mt-10 text-ink-muted [--ml-delay:320ms]">Semarang, Indonesia</p>
+          <p className="ml-label ml-rise mt-10 text-ink-muted [--ml-delay:320ms]">Semarang, Indonesia</p>
         </div>
 
         <div className="relative lg:col-span-6">
@@ -62,7 +62,7 @@ export function HomeHero() {
           </div>
           <div
             aria-hidden="true"
-            className="ml-eyebrow mx-auto mt-10 flex max-w-[560px] justify-between gap-4 text-[0.65rem] text-ink-muted"
+            className="ml-label mx-auto mt-10 flex max-w-[560px] justify-between gap-4 text-[0.65rem] text-ink-muted"
           >
             <span>Teknologi · Kreativitas · Dampak nyata</span>
             <span>-7.0051° S, 110.4381° E</span>

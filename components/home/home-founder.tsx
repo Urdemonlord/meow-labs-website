@@ -7,12 +7,12 @@ export function HomeFounder() {
   return (
     <section className="bg-paper text-ink">
       <div className="ml-container ml-section grid gap-12 lg:grid-cols-12">
-        <div className="ml-reveal lg:col-span-4">
+        <div className="lg:col-span-4">
           <p className="ml-eyebrow text-ink-muted">Pendiri</p>
           <p className="mt-6 font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05]">Hasrinata Arya Afendi</p>
           <p className="mt-3 text-sm text-ink-muted">Pendiri Meow Labs</p>
         </div>
-        <div className="ml-reveal lg:col-span-8">
+        <div className="lg:col-span-8">
           <h2 className="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[0.98]">
             Dibangun dan dipimpin langsung dari Semarang.
           </h2>

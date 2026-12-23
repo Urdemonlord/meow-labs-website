@@ -8,7 +8,7 @@ export function HomeLogoStrip() {
   return (
     <section aria-labelledby="logo-strip-label" className="border-b border-rule border-t-4 border-t-vermilion bg-paper-light">
       <div className="ml-container flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:gap-12">
-        <p id="logo-strip-label" className="ml-eyebrow shrink-0 text-ink-muted">
+        <p id="logo-strip-label" className="ml-label shrink-0 text-ink-muted">
           Dipercaya oleh
         </p>
         <ul className="grid flex-1 grid-cols-4 items-center gap-x-6 gap-y-6 sm:grid-cols-8">

@@ -7,10 +7,9 @@ export function HomeNotes() {
   return (
     <section className="border-b border-rule">
       <div className="ml-container ml-section">
-        <div className="ml-reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="ml-eyebrow text-ink-muted">08 // Catatan</p>
-            <h2 className="mt-5 font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1] text-ink">
+            <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1] text-ink">
               Yang kami pelajari dari lapangan.
             </h2>
           </div>
@@ -20,7 +19,7 @@ export function HomeNotes() {
           </Link>
         </div>
 
-        <div className="ml-reveal mt-12 grid border-t border-ink md:grid-cols-3">
+        <div className="mt-12 grid border-t border-ink md:grid-cols-3">
           {blogPosts.map((post) => (
             <NoteCard key={post.id} post={post} />
           ))}
