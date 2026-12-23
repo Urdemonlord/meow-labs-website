@@ -4,14 +4,19 @@ import { useEffect, useRef } from "react"
 
 // Angka menghitung naik sekali saat pertama terlihat. Nilai akhir dirender
 // dari server, jadi tanpa JavaScript atau dengan prefers-reduced-motion
-// angka yang tampil tetap nilai aslinya. Lebar dikunci 2ch tabular supaya
-// teks di sebelahnya tidak bergeser selama menghitung.
+// angka yang tampil tetap nilai aslinya. Lebar dikunci selebar nilai akhir
+// tabular supaya teks di sebelahnya tidak bergeser selama menghitung.
+// Kalau elemen sudah terlihat saat halaman dimuat, animasi dilewati supaya
+// angka server tidak melompat turun. Kalau masih di bawah layar, angka
+// diset ke 0 sebelum terlihat, lalu menghitung naik saat masuk layar.
 export function CountUp({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     const el = ref.current
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (el.getBoundingClientRect().top < window.innerHeight) return
+    el.textContent = "0"
     let frame = 0
     const io = new IntersectionObserver(
       (entries) => {
@@ -37,7 +42,12 @@ export function CountUp({ value }: { value: number }) {
   }, [value])
 
   return (
-    <span aria-label={String(value)} className="inline-block w-[2ch] text-right tabular-nums">
+    <span
+      role="img"
+      aria-label={String(value)}
+      style={{ width: `${String(value).length}ch` }}
+      className="inline-block text-right tabular-nums"
+    >
       <span ref={ref} aria-hidden="true">
         {value}
       </span>
