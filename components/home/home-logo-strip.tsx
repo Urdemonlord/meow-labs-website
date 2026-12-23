@@ -36,7 +36,7 @@ export function HomeLogoStrip() {
         </p>
         {/* Bisa difokus keyboard supaya marquee berhenti saat fokus di sini,
             sama seperti hover dan sentuh di globals.css. */}
-        <div tabIndex={0} aria-label="Logo klien. Fokus di sini menjeda gerakan logo." className="ml-marquee min-w-0 flex-1 overflow-hidden">
+        <div role="group" tabIndex={0} aria-label="Logo klien. Fokus di sini menjeda gerakan logo." className="ml-marquee min-w-0 flex-1 overflow-hidden">
           <div className="ml-marquee-track flex w-max">
             <LogoList />
             <LogoList duplicate />
