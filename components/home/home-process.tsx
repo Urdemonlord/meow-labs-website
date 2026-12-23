@@ -25,18 +25,17 @@ export function HomeProcess() {
         className="absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:48px_48px]"
       />
       <div className="ml-container ml-section grid gap-12 lg:grid-cols-12">
-        <div className="ml-reveal lg:col-span-4">
-          <p className="ml-eyebrow text-paper-light/70">06 // Proses kerja</p>
-          <h2 className="mt-5 font-display text-[clamp(2.5rem,5vw,4rem)] leading-[0.98]">Dari ide sampai dampak.</h2>
+        <div className="lg:col-span-4">
+          <h2 className="font-display text-[clamp(2.5rem,5vw,4rem)] leading-[0.98]">Dari ide sampai dampak.</h2>
           <p className="mt-6 max-w-sm text-pretty leading-relaxed text-paper-light/80">
             Terstruktur, fleksibel, dan diukur dari hasil yang nyata.
           </p>
         </div>
         <ol className="grid gap-px overflow-hidden rounded-[4px] bg-paper-light/20 sm:grid-cols-2 lg:col-span-8">
           {steps.map((step, index) => (
-            <li key={step.title} className="ml-reveal bg-dark-surface/85 p-6 backdrop-blur-[2px] sm:p-8">
+            <li key={step.title} className="bg-dark-surface/85 p-6 backdrop-blur-[2px] sm:p-8">
               <span
-                className={`ml-eyebrow inline-flex w-fit rounded-[2px] px-2 py-1 ${stepChipStyles[index % 4].bg} ${stepChipStyles[index % 4].text}`}
+                className={`ml-label inline-flex w-fit rounded-[2px] px-2 py-1 ${stepChipStyles[index % 4].bg} ${stepChipStyles[index % 4].text}`}
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
@@ -45,7 +44,7 @@ export function HomeProcess() {
             </li>
           ))}
         </ol>
-        <div className="ml-reveal lg:col-span-10 lg:col-start-2">
+        <div className="lg:col-span-10 lg:col-start-2">
           <ProcessFigure />
         </div>
       </div>

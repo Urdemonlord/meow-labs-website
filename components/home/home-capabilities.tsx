@@ -60,9 +60,8 @@ export function HomeCapabilities() {
   return (
     <section id="layanan" className="border-b border-rule">
       <div className="ml-container ml-section">
-        <div className="ml-reveal grid gap-6 lg:grid-cols-12">
-          <p className="ml-eyebrow text-ink-muted lg:col-span-4">03 // Apa yang kami bangun</p>
-          <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1] text-ink lg:col-span-8">
+        <div className="grid gap-6 lg:grid-cols-12">
+          <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1] text-ink lg:col-span-10">
             Dari website pertama sampai sistem yang menjalankan operasional.
           </h2>
         </div>
@@ -71,19 +70,19 @@ export function HomeCapabilities() {
           {capabilities.map((capability, index) => (
             <article
               key={capability.title}
-              className="group ml-reveal flex flex-col border-b border-rule py-8 sm:px-6 sm:[&:nth-child(odd)]:pl-0 lg:border-b-0 lg:border-r lg:last:border-r-0 lg:[&:nth-child(odd)]:pl-6 lg:first:pl-0"
+              className="group flex flex-col border-b border-rule py-8 sm:px-6 sm:[&:nth-child(odd)]:pl-0 lg:border-b-0 lg:border-r lg:last:border-r-0 lg:[&:nth-child(odd)]:pl-6 lg:first:pl-0"
             >
               <div className="mb-6 aspect-[4/3] overflow-hidden rounded-[4px] border-2 border-ink shadow-[5px_5px_0_var(--ink)] transition-transform duration-500 ease-out group-hover:-translate-y-1">
                 <capability.Diagram />
               </div>
               <span
-                className={`ml-eyebrow inline-flex w-fit rounded-[2px] px-2 py-1 ${chipStyles[index % 4].bg} ${chipStyles[index % 4].text}`}
+                className={`ml-label inline-flex w-fit rounded-[2px] px-2 py-1 ${chipStyles[index % 4].bg} ${chipStyles[index % 4].text}`}
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h3 className="mt-4 text-xl font-medium text-ink">{capability.title}</h3>
               <p className="mt-3 flex-1 text-pretty leading-relaxed text-ink-muted">{capability.body}</p>
-              {capability.price && <p className="ml-eyebrow mt-6 text-forest">{capability.price}</p>}
+              {capability.price && <p className="ml-label mt-6 text-forest">{capability.price}</p>}
               <ul className="mt-4 space-y-2 text-sm">
                 {capability.links.map((link) => (
                   <li key={link.href}>

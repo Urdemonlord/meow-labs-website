@@ -12,10 +12,9 @@ export function HomeChangelog() {
   return (
     <section className="border-b border-rule">
       <div className="ml-container ml-section">
-        <div className="ml-reveal flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="ml-eyebrow text-ink-muted">05 // Yang baru</p>
-            <h2 className="mt-5 max-w-xl font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1] text-ink">
+            <h2 className="max-w-xl font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1] text-ink">
               Terus dikerjakan, terus dirilis.
             </h2>
           </div>
@@ -25,7 +24,7 @@ export function HomeChangelog() {
           </Link>
         </div>
 
-        <ol className="ml-reveal mt-12 grid gap-6 md:grid-cols-3">
+        <ol className="mt-12 grid gap-6 md:grid-cols-3">
           {changelog.slice(0, 3).map((entry) => (
             <li
               key={changelogEntryId(entry)}
@@ -35,7 +34,7 @@ export function HomeChangelog() {
                 href={`/changelog#${changelogEntryId(entry)}`}
                 className="group flex h-full min-h-[240px] flex-col p-6 sm:p-8"
               >
-                <div className="ml-eyebrow flex items-center justify-between gap-4">
+                <div className="ml-label flex items-center justify-between gap-4">
                   <time dateTime={entry.date} className="text-ink-muted">
                     {formatChangelogDate(entry.date)}
                   </time>
