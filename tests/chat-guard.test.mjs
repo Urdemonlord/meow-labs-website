@@ -25,6 +25,16 @@ describe("originAllowed", () => {
     assert.equal(originAllowed(asing), false)
     assert.equal(originAllowed(sendiri), true)
   })
+  test("di belakang proxy nginx origin publik lolos lewat header host", () => {
+    const req = new Request("http://127.0.0.1:3120/api/chat", {
+      headers: { origin: "https://meowlabs.id", host: "meowlabs.id" },
+    })
+    assert.equal(originAllowed(req), true)
+    const asing = new Request("http://127.0.0.1:3120/api/chat", {
+      headers: { origin: "https://jahat.example", host: "meowlabs.id" },
+    })
+    assert.equal(originAllowed(asing), false)
+  })
 })
 
 describe("reserveChatBudget", () => {
