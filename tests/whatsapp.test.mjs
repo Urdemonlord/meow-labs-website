@@ -2,12 +2,16 @@ import assert from "node:assert/strict"
 import { describe, test } from "node:test"
 
 import {
-  MEOWLABS_ADMIN_PHONE,
-  MEOWLABS_ADMIN2_PHONE,
   buildWhatsAppUrl,
   buildWhatsAppUrl2,
   withSource,
 } from "../lib/whatsapp.ts"
+
+// Nomor ditulis literal, bukan mengimpor konstanta dari modul yang dites,
+// supaya perubahan nomor yang salah di lib/whatsapp.ts ikut tertangkap.
+// Nomor utama sama dengan kontak WhatsApp di README.md dan app/layout.tsx.
+const NOMOR_ADMIN_UTAMA = "62895386288683"
+const NOMOR_ADMIN_KEDUA = "6281325476958"
 
 describe("withSource", () => {
   test("menempel label asal di akhir pesan", () => {
@@ -28,7 +32,7 @@ describe("buildWhatsAppUrl", () => {
   test("mengarah ke nomor admin utama", () => {
     const url = new URL(buildWhatsAppUrl("Halo"))
     assert.equal(url.origin + url.pathname, "https://api.whatsapp.com/send")
-    assert.equal(url.searchParams.get("phone"), MEOWLABS_ADMIN_PHONE)
+    assert.equal(url.searchParams.get("phone"), NOMOR_ADMIN_UTAMA)
     assert.equal(url.searchParams.get("text"), "Halo")
   })
 
@@ -44,7 +48,7 @@ describe("buildWhatsAppUrl", () => {
 
   test("karakter khusus URL di pesan tidak merusak parameter phone", () => {
     const url = new URL(buildWhatsAppUrl("harga? a=b #promo 100%"))
-    assert.equal(url.searchParams.get("phone"), MEOWLABS_ADMIN_PHONE)
+    assert.equal(url.searchParams.get("phone"), NOMOR_ADMIN_UTAMA)
     assert.equal(url.searchParams.get("text"), "harga? a=b #promo 100%")
   })
 })
@@ -52,15 +56,15 @@ describe("buildWhatsAppUrl", () => {
 describe("buildWhatsAppUrl2", () => {
   test("mengarah ke nomor admin kedua, bukan nomor utama", () => {
     const url = new URL(buildWhatsAppUrl2("Halo", "footer"))
-    assert.equal(url.searchParams.get("phone"), MEOWLABS_ADMIN2_PHONE)
-    assert.notEqual(MEOWLABS_ADMIN2_PHONE, MEOWLABS_ADMIN_PHONE)
+    assert.equal(url.searchParams.get("phone"), NOMOR_ADMIN_KEDUA)
+    assert.notEqual(NOMOR_ADMIN_KEDUA, NOMOR_ADMIN_UTAMA)
     assert.equal(url.searchParams.get("text"), "Halo\n\n(dari: footer)")
   })
 })
 
 describe("nomor admin", () => {
   test("format internasional Indonesia tanpa tanda plus atau spasi", () => {
-    for (const phone of [MEOWLABS_ADMIN_PHONE, MEOWLABS_ADMIN2_PHONE]) {
+    for (const phone of [NOMOR_ADMIN_UTAMA, NOMOR_ADMIN_KEDUA]) {
       assert.match(phone, /^62\d{9,13}$/)
     }
   })

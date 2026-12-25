@@ -92,22 +92,61 @@ export function checkRateLimit(
 }
 
 // 8. Validate and sanitize chat message
+
+// Skema javascript: dan vbscript: bisa disamarkan dengan entity numerik
+// per huruf (&#106;avascript:, java&#115;cript:, &#x6a;avascript:) atau
+// tab/baris baru di tengah kata, karena browser men-decode entity di nilai
+// atribut dan membuang tab/baris baru dari URL. Pola ini mencocokkan tiap
+// huruf sebagai huruf biasa atau entity desimal/heksadesimalnya.
+const polaHurufSkema = (huruf: string) => {
+  const kode = huruf.charCodeAt(0)
+  return `(?:${huruf}|&#0*${kode};?|&#x0*${kode.toString(16)};?)`
+}
+const polaPemisahSkema =
+  '(?:[\\t\\n\\r]|&#0*(?:9|10|13);?|&#x0*(?:9|a|d);?|&Tab;|&NewLine;)*'
+const polaSkemaBerbahaya = new RegExp(
+  ['javascript', 'vbscript']
+    .map(
+      (skema) =>
+        [...skema].map(polaHurufSkema).join(polaPemisahSkema) +
+        polaPemisahSkema +
+        '(?::|&#0*58;?|&#x0*3a;?|&colon;)',
+    )
+    .join('|'),
+  'gi',
+)
+
+// Isi tag: atribut berkuot boleh mengandung tanda > tanpa menutup tag.
+const polaIsiTag = String.raw`(?:[^>"']|"[^"]*"|'[^']*')*`
+// Elemen yang isinya ikut dibuang: script dan kawan-kawannya bisa
+// menjalankan kode atau memuat konten luar (svg/math lewat event handler
+// dan tautan di dalamnya).
+const polaElemenBerbahaya = new RegExp(
+  `<(script|iframe|svg|math|style|object|noscript|template)\\b${polaIsiTag}>[\\s\\S]*?<\\/\\1\\s*>` +
+    `|<(?:script|iframe|svg|math|style|object|noscript|template)\\b${polaIsiTag}\\/>` +
+    // Tag pembuka tanpa penutup: buang tagnya saja, teks sesudahnya tetap
+    // pesan pengguna dan tidak lagi berada di dalam elemen berbahaya.
+    `|<(?:script|iframe|svg|math|style|object|noscript|template)\\b${polaIsiTag}>` +
+    `|<\\/(?:script|iframe|svg|math|style|object|noscript|template)\\s*>` +
+    `|<\\/?(?:embed|base|link|meta)\\b${polaIsiTag}>`,
+  'gi',
+)
+// Atribut event handler beserta nilainya, berkuot atau tidak.
+const polaEventHandler = /[\s/]on\w+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi
+
 export function sanitizeChatMessage(message: string): string | null {
   if (!message || typeof message !== 'string') return null
-  
+
   const sanitized = message.trim()
-  
+
   // Check length
   if (sanitized.length === 0 || sanitized.length > 2000) return null
-  
+
   // Remove dangerous content
-  const safe = sanitized
-    .replace(/<script[^>]*>.*?<\/script>/gi, '')
-    .replace(/<iframe[^>]*>.*?<\/iframe>/gi, '')
-    .replace(/javascript:/gi, '')
-    .replace(/on\w+\s*=/gi, '')
-  
-  return safe
+  return sanitized
+    .replace(polaElemenBerbahaya, '')
+    .replace(polaSkemaBerbahaya, '')
+    .replace(polaEventHandler, '')
 }
 
 type PromptInjectionCheck = {
@@ -164,7 +203,13 @@ export function sanitizeGeneratedText(text: string): string {
   return text
     .replace(/[*]+/g, "")
     .replace(/[\u2013\u2014]/g, "-")
-    .replace(/\s{2,}/g, " ")
+    .replace(/\r\n?/g, "\n")
+    // Runtuhkan spasi/tab berlebih di dalam baris saja. Pemisah paragraf
+    // (\n\n) dipertahankan: UI chat merender dengan whitespace-pre-line
+    // dan whitespace-pre-wrap, jadi paragraf memang tampil terpisah.
+    .replace(/[^\S\n]+/g, " ")
+    .replace(/ \n/g, "\n")
+    .replace(/\n /g, "\n")
     .replace(/\n{3,}/g, "\n\n")
     .trim()
 }

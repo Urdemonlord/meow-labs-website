@@ -39,7 +39,7 @@ Website resmi Meow Labs untuk layanan pembuatan website profesional di Semarang.
 ## Setup Lokal
 
 ### Prasyarat
-- Node.js 18+
+- Node.js 22.18+
 - npm 9+
 
 ### Instalasi

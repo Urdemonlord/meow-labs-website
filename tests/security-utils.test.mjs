@@ -80,8 +80,99 @@ describe("sanitizeChatMessage", () => {
       sanitizeChatMessage('<iframe src="https://jahat.example"></iframe>Halo'),
       "Halo",
     )
-    assert.ok(!sanitizeChatMessage("klik javascript:alert(1)").includes("javascript:"))
-    assert.ok(!sanitizeChatMessage('<img src=x onerror=alert(1)>').includes("onerror"))
+    assert.equal(sanitizeChatMessage("klik javascript:alert(1)"), "klik alert(1)")
+    assert.equal(
+      sanitizeChatMessage("<img src=x onerror=alert(1)>Halo"),
+      "<img src=x>Halo",
+    )
+    assert.equal(
+      sanitizeChatMessage('<img src="x" onerror="alert(1)">Halo'),
+      '<img src="x">Halo',
+    )
+    assert.equal(
+      sanitizeChatMessage('<a href="javascript:alert(1)">klik</a>'),
+      '<a href="alert(1)">klik</a>',
+    )
+    assert.equal(
+      sanitizeChatMessage("<img src=x/onerror=alert(1)>Halo"),
+      "<img src=x>Halo",
+    )
+  })
+
+  test("varian kapital dan spasi di tag penutup tetap dibuang", () => {
+    assert.equal(sanitizeChatMessage("<SCRIPT>alert(1)</SCRIPT>Halo"), "Halo")
+    assert.equal(
+      sanitizeChatMessage('<ScRiPt src="x">alert(1)</sCrIpT>Halo'),
+      "Halo",
+    )
+    assert.equal(
+      sanitizeChatMessage('<IFRAME src="https://jahat.example"></IFRAME>Halo'),
+      "Halo",
+    )
+    assert.equal(sanitizeChatMessage("<script >alert(1)</script >Halo"), "Halo")
+    assert.equal(sanitizeChatMessage("klik JaVaScRiPt:alert(1)"), "klik alert(1)")
+    assert.equal(
+      sanitizeChatMessage("<img src=x ONERROR=alert(1)>Halo"),
+      "<img src=x>Halo",
+    )
+  })
+
+  test("skema javascript: yang disamarkan entity atau tab dibuang", () => {
+    // Browser men-decode entity di nilai atribut dan membuang tab dari URL,
+    // jadi bentuk-bentuk ini sama berbahayanya dengan javascript: polos.
+    assert.equal(
+      sanitizeChatMessage("klik &#106;avascript:alert(1)"),
+      "klik alert(1)",
+    )
+    assert.equal(
+      sanitizeChatMessage("klik java&#115;cript:alert(1)"),
+      "klik alert(1)",
+    )
+    assert.equal(
+      sanitizeChatMessage("klik &#x6a;avascript:alert(1)"),
+      "klik alert(1)",
+    )
+    assert.equal(
+      sanitizeChatMessage("klik jav&#x09;ascript:alert(1)"),
+      "klik alert(1)",
+    )
+    assert.equal(
+      sanitizeChatMessage("klik javascript&#58;alert(1)"),
+      "klik alert(1)",
+    )
+    assert.equal(
+      sanitizeChatMessage('<a href="&#106;avascript:alert(1)">klik</a>'),
+      '<a href="alert(1)">klik</a>',
+    )
+  })
+
+  test("svg dengan event handler dibuang seluruh elemennya", () => {
+    assert.equal(sanitizeChatMessage("<svg onload=alert(1)>Halo"), "Halo")
+    assert.equal(
+      sanitizeChatMessage(
+        "<svg><animate onbegin=alert(1) attributeName=x dur=1s></svg>Halo",
+      ),
+      "Halo",
+    )
+    assert.equal(
+      sanitizeChatMessage('<svg onload="alert(1)"/>Halo'),
+      "Halo",
+    )
+    assert.equal(
+      sanitizeChatMessage("<svg><svg onload=alert(1)></svg>Halo</svg>"),
+      "Halo",
+    )
+  })
+
+  test("teks biasa dan tag jinak tidak diubah", () => {
+    assert.equal(
+      sanitizeChatMessage("Harga < 100 ribu, apakah bisa?"),
+      "Harga < 100 ribu, apakah bisa?",
+    )
+    assert.equal(
+      sanitizeChatMessage("<b>promo</b> minggu ini"),
+      "<b>promo</b> minggu ini",
+    )
   })
 })
 
@@ -93,10 +184,23 @@ describe("sanitizeGeneratedText", () => {
     )
   })
 
-  test("spasi dan baris kosong berlebih dirapikan jadi satu spasi", () => {
-    // Perilaku saat ini: \s{2,} meruntuhkan juga pemisah paragraf, jadi
-    // keluaran chatbot selalu satu paragraf. Dicatat sebagai temuan di PR.
-    assert.equal(sanitizeGeneratedText("Halo   dunia\n\n\n\nBaris baru"), "Halo dunia Baris baru")
+  test("spasi berlebih di dalam baris dirapikan, pemisah paragraf dipertahankan", () => {
+    assert.equal(
+      sanitizeGeneratedText("Halo   dunia\n\n\n\nBaris baru"),
+      "Halo dunia\n\nBaris baru",
+    )
+    assert.equal(
+      sanitizeGeneratedText("Paragraf satu.\n\nParagraf dua."),
+      "Paragraf satu.\n\nParagraf dua.",
+    )
+    assert.equal(
+      sanitizeGeneratedText("Baris satu\nBaris dua"),
+      "Baris satu\nBaris dua",
+    )
+    assert.equal(
+      sanitizeGeneratedText("Satu  \r\n\r\n  Dua\t\tTiga"),
+      "Satu\n\nDua Tiga",
+    )
   })
 
   test("input kosong menghasilkan string kosong", () => {
