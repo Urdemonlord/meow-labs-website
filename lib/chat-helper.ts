@@ -1,6 +1,6 @@
 import fs from "fs"
 import path from "path"
-import { generateGeminiResponse, generateGreetingResponse } from "./gemini-helper"
+import { generateGeminiResponse } from "./gemini-helper"
 import type { Locale } from "./ui-copy"
 
 let cachedKnowledgeBase: string | null = null
@@ -23,7 +23,9 @@ export async function generateResponse(query: string, locale: Locale = "id"): Pr
     const normalizedQuery = query.toLowerCase().trim()
 
     if (isGreeting(normalizedQuery)) {
-      return await generateGreetingResponse(locale)
+      return locale === "en"
+        ? "Hello, welcome to Meow Labs. I can help with services, pricing, portfolio, and project timeline. Send your question anytime."
+        : "Halo, selamat datang di Meow Labs. Saya siap bantu soal layanan, harga, portfolio, dan timeline project. Silakan kirim pertanyaan Anda."
     }
 
     const knowledgeContent = getKnowledgeBase()
@@ -41,7 +43,7 @@ export async function generateResponse(query: string, locale: Locale = "id"): Pr
   }
 }
 
-function isGreeting(query: string): boolean {
+export function isGreeting(query: string): boolean {
   const greetings = [
     "hai",
     "halo",

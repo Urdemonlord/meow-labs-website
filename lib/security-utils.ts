@@ -72,6 +72,11 @@ export function checkRateLimit(
   windowMs: number = 60000
 ): { allowed: boolean; remaining: number; resetTime: number } {
   const now = Date.now()
+  if (rateLimitMap.size > 10000) {
+    for (const [key, value] of rateLimitMap) {
+      if (now > value.resetTime) rateLimitMap.delete(key)
+    }
+  }
   const record = rateLimitMap.get(identifier)
 
   if (!record || now > record.resetTime) {
