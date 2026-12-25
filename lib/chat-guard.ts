@@ -20,7 +20,13 @@ export function originAllowed(request: Request): boolean {
   const origin = request.headers.get("origin")
   if (!origin) return true
   try {
-    return new URL(origin).host === new URL(request.url).host
+    const originHost = new URL(origin).host
+    const allowed = new Set<string>([new URL(request.url).host])
+    for (const name of ["host"]) {
+      const value = request.headers.get(name)?.split(",")[0]?.trim()
+      if (value) allowed.add(value)
+    }
+    return allowed.has(originHost)
   } catch {
     return false
   }
