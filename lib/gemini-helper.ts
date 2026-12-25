@@ -93,6 +93,7 @@ export async function generateGeminiResponse(
   const response = await ai.models.generateContent({
     model: "gemini-2.5-flash",
     contents: prompt,
+    config: { maxOutputTokens: 300, temperature: 0.7 },
   })
 
   return normalizeAssistantTone(

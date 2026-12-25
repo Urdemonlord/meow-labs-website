@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { generateResponse } from "@/lib/chat-helper"
+import { clientIp, originAllowed, readJsonCapped, reserveChatBudget } from "@/lib/chat-guard"
+import { isGreeting } from "@/lib/chat-helper"
 import {
   checkRateLimit,
   detectPromptInjection,
@@ -9,15 +11,19 @@ import {
 
 type Locale = "id" | "en"
 
-const RATE_LIMIT = 100
+const RATE_LIMIT = 30
 const RATE_WINDOW = 15 * 60 * 1000
 
 export async function POST(request: NextRequest) {
   try {
-    const ip =
-      request.headers.get("x-forwarded-for")?.split(",")[0] ||
-      request.headers.get("x-real-ip") ||
-      "unknown"
+    if (!originAllowed(request)) {
+      return NextResponse.json({ success: false, message: "Origin tidak diizinkan" }, { status: 403 })
+    }
+    const contentType = request.headers.get("content-type") || ""
+    if (!contentType.toLowerCase().startsWith("application/json")) {
+      return NextResponse.json({ success: false, message: "Content-Type wajib application/json" }, { status: 415 })
+    }
+    const ip = clientIp(request.headers)
 
     const rateLimit = checkRateLimit(`chat:${ip}`, RATE_LIMIT, RATE_WINDOW)
 
@@ -40,15 +46,15 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const contentLength = request.headers.get("content-length")
-    if (contentLength && Number.parseInt(contentLength, 10) > 10000) {
+    let body: { message?: string; locale?: Locale }
+    try {
+      body = (await readJsonCapped(request, 10000)) as { message?: string; locale?: Locale }
+    } catch {
       return NextResponse.json(
-        { success: false, message: "Request too large" },
+        { success: false, message: "Request tidak valid atau terlalu besar" },
         { status: 413 }
       )
     }
-
-    const body = (await request.json()) as { message?: string; locale?: Locale }
     const sanitizedMessage = sanitizeChatMessage(body.message ?? "")
     const locale: Locale = body.locale === "en" ? "en" : "id"
 
@@ -70,6 +76,19 @@ export async function POST(request: NextRequest) {
               : "Permintaan tidak dapat diproses karena melanggar kebijakan keamanan.",
         },
         { status: 400 }
+      )
+    }
+
+    if (!isGreeting(sanitizedMessage.toLowerCase().trim()) && !reserveChatBudget()) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            locale === "en"
+              ? "The assistant has reached today's limit. Please contact our team via WhatsApp."
+              : "Asisten sudah mencapai batas hari ini. Silakan hubungi tim kami via WhatsApp.",
+        },
+        { status: 429 }
       )
     }
 

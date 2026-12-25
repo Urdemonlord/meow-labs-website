@@ -6,6 +6,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createCsrfResponse } from '@/lib/csrf-utils';
 import { checkRateLimit } from '@/lib/security-utils';
+import { clientIp } from '@/lib/chat-guard';
 
 const RATE_LIMIT = 100;
 const RATE_WINDOW = 60 * 1000; // 1 minute
@@ -13,9 +14,7 @@ const RATE_WINDOW = 60 * 1000; // 1 minute
 export async function GET(request: NextRequest) {
   try {
     // Rate limiting
-    const ip = request.headers.get('x-forwarded-for')?.split(',')[0] || 
-               request.headers.get('x-real-ip') || 
-               'unknown';
+    const ip = clientIp(request.headers);
     
     const rateLimit = checkRateLimit(`csrf:${ip}`, RATE_LIMIT, RATE_WINDOW);
     
