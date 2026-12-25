@@ -78,8 +78,11 @@ Catatan:
 ```bash
 npm run check:text-integrity
 npm run lint
+npm test
 npm run build
 ```
+
+Perintah `npm test` menjalankan tes unit di folder `tests/` dengan test runner bawaan Node (`node:test`, tanpa dependensi tambahan). Tes mengimpor modul TypeScript di `lib/` langsung, jadi butuh Node 22.18+ atau 24. Cakupan saat ini: helper WhatsApp dan atribusi asal kunjungan, `cn` di `lib/utils.ts`, serta guard keamanan chatbot di `lib/security-utils.ts`. CI GitHub Actions (`.github/workflows/ci.yml`) menjalankan cek integritas teks, lint, dan tes pada push ke `main` dan setiap pull request.
 
 Perintah `check:text-integrity` akan gagal jika ditemukan pola karakter rusak (mojibake) di:
 - `README.md`
