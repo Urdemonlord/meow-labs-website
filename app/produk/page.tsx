@@ -91,7 +91,7 @@ export default function ProdukPage() {
             </article>
           ))}
           <p className="border-t border-rule py-10 text-ink-muted">
-            Selain delapan produk ini, ada produk kecil dan eksperimen lain di{" "}
+            Selain produk ini, ada produk kecil dan eksperimen lain di{" "}
             <Link href="/lab" className="text-ink underline underline-offset-4">
               Lab MeowLabs
             </Link>

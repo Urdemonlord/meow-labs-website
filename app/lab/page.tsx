@@ -32,7 +32,7 @@ export default function LabPage() {
       <PageHeader
         eyebrow="Lab"
         title="Ide yang kami bangun sampai jalan."
-        intro="Di luar delapan produk utama, kami terus membuat dan menguji ide. Sebagian tumbuh jadi produk, sebagian tetap eksperimen. Setiap proyek diberi label status yang jujur."
+        intro="Di luar produk utama, kami terus membuat dan menguji ide. Sebagian tumbuh jadi produk, sebagian tetap eksperimen. Setiap proyek diberi label status yang jujur."
         breadcrumb={[{ label: "Beranda", href: "/" }, { label: "Lab" }]}
       >
         <Link href="/produk" className="inline-flex items-center gap-1 text-sm text-ink hover:underline">
