@@ -1,10 +1,10 @@
 import { ProcessFigure } from "./process-figure"
 
 const steps = [
-  { title: "Diskusi", body: "Memahami masalah, tujuan, dan batasan sebelum bicara teknologi." },
-  { title: "Perancangan", body: "Menyusun scope, desain, dan arsitektur solusi yang paling masuk akal." },
-  { title: "Pengembangan", body: "Membangun bertahap dengan progres yang bisa Anda lihat dan uji." },
-  { title: "Peluncuran", body: "Deploy, evaluasi di alur kerja nyata, lalu perbaikan berkelanjutan." },
+  { title: "Diskusi", body: "Masalah dan batasan dulu, teknologi belakangan." },
+  { title: "Perancangan", body: "Scope dan desain yang paling masuk akal." },
+  { title: "Pengembangan", body: "Dibangun bertahap, progres bisa Anda uji." },
+  { title: "Peluncuran", body: "Deploy, dievaluasi di alur kerja nyata." },
 ]
 
 // Warna chip nomor: teks dipilih per latar supaya kontras lolos WCAG AA.
@@ -26,9 +26,9 @@ export function HomeProcess() {
       />
       <div className="ml-container ml-section grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <h2 className="font-display text-[clamp(2.5rem,5vw,4rem)] leading-[0.98]">Dari ide sampai dampak.</h2>
+          <h2 className="font-display text-[clamp(2.5rem,5vw,4rem)] leading-[0.98]">Empat tahap, jelas.</h2>
           <p className="mt-6 max-w-sm text-pretty leading-relaxed text-paper-light/80">
-            Terstruktur, fleksibel, dan diukur dari hasil yang nyata.
+            Anda tahu proyek sedang di tahap apa, setiap saat.
           </p>
         </div>
         <ol className="grid gap-px overflow-hidden rounded-[4px] bg-paper-light/20 sm:grid-cols-2 lg:col-span-8">

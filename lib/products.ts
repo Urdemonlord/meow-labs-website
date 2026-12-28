@@ -98,6 +98,63 @@ export const products: Product[] = [
     description: "Bikin CV ramah ATS dengan bantuan AI, cocokkan dengan lowongan, lalu ekspor ke PDF atau DOCX.",
     pattern: "dots",
   },
+  {
+    slug: "deepclone",
+    name: "DeepClone",
+    url: "https://deepclone.meowlabs.id/",
+    status: "Tersedia",
+    tagline: "Simulasi konsumen Indonesia",
+    description:
+      "Simulasikan perilaku konsumen Indonesia dan eksplorasi peluang pasar dengan AI, sebelum produk diluncurkan.",
+    pattern: "rings",
+  },
+  {
+    slug: "ayokerja",
+    name: "Ayo Kerja",
+    url: "https://ayokerja.meowlabs.id/",
+    status: "Tersedia",
+    tagline: "Lowongan remote dan onsite",
+    description: "Lowongan kerja remote dan onsite dikumpulkan di satu tempat, diperbarui setiap hari.",
+    pattern: "bars",
+  },
+  {
+    slug: "gladi",
+    name: "Gladi",
+    url: "https://gladi.meowlabs.id/",
+    status: "Tersedia",
+    tagline: "Latihan sidang skripsi",
+    description: "Latihan presentasi dan tanya jawab sidang skripsi dengan AI, dari naskah Anda sendiri.",
+    pattern: "grid",
+  },
+  {
+    slug: "stereonism",
+    name: "Stereonism",
+    url: "https://stereonism.meowlabs.id/",
+    status: "Tersedia",
+    tagline: "Pemutar musik Android",
+    description: "Pemutar musik Android dengan video musik resmi, lirik tersinkron, dan mode hemat kuota.",
+    pattern: "dots",
+  },
+  {
+    slug: "paws",
+    name: "Paws",
+    url: "https://paws.meowlabs.id/",
+    status: "Beta",
+    tagline: "Ruang kerja untuk agent AI",
+    description:
+      "Workspace open source untuk menjalankan dan mengawasi agent AI dari akun AI Anda sendiri.",
+    pattern: "grid",
+  },
+  {
+    slug: "aksaria",
+    name: "Aksaria",
+    url: "https://aksaria.meowlabs.id/",
+    status: "Beta",
+    tagline: "Belajar bahasa untuk kerja",
+    description:
+      "Latihan Mandarin HSK 1, Inggris A1, dan simulasi wawancara kerja serta mensetsu, dalam Bahasa Indonesia.",
+    pattern: "rings",
+  },
 ]
 
 // Tambahkan UTM agar kunjungan dari website terlihat di analitik produk

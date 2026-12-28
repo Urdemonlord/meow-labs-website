@@ -9,11 +9,10 @@ export function HomeManifesto() {
       <div className="ml-container ml-section grid items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <h2 className="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[0.98]">
-            Teknologi adalah alat. Imajinasi adalah titik awal.
+            Mulai dari masalah, bukan tren.
           </h2>
           <p className="mt-8 max-w-md text-pretty leading-relaxed text-dark-muted">
-            Kami mulai dari masalah, bukan dari tren. Teknologi yang baik tidak cukup hanya dibangun: ia harus dipahami,
-            diuji di alur kerja nyata, lalu benar-benar dipakai.
+            Teknologi harus dipakai di alur kerja nyata, bukan berhenti jadi demo.
           </p>
           <Link
             href="/about"

@@ -31,8 +31,7 @@ export function ProcessFigure() {
       </div>
       <figcaption className="iso-legend">
         <span className="iso-caption">
-          Satu proyek, empat stasiun. Di tiap tahap proyek bertambah satu lapisan dan jarum dial naik 25%, sampai siap
-          diluncurkan.
+          Empat tahap, dari diskusi sampai peluncuran.
         </span>
       </figcaption>
     </figure>
