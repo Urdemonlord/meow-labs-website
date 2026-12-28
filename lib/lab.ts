@@ -1,6 +1,6 @@
 import type { ProductStatus } from "@/lib/products"
 
-// Produk kecil dan eksperimen MeowLabs di luar delapan produk utama, untuk
+// Produk kecil dan eksperimen MeowLabs di luar produk utama, untuk
 // halaman /lab. Label status harus jujur: "Beta" bila situsnya sendiri
 // menyebut beta atau datanya masih sedikit, "Eksperimen" untuk prototipe
 // dan demo.
