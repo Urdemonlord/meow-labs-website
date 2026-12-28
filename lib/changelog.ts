@@ -17,6 +17,33 @@ export interface ChangelogEntry {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-28",
+    product: "ayokerja",
+    title: "Ayo Kerja siap dipakai pencari kerja",
+    summary:
+      "Form lamaran dan filter lowongan remote menurut cakupan negara sudah live, dengan video perkenalan di Instagram dan Threads.",
+  },
+  {
+    date: "2026-12-28",
+    product: "stereonism",
+    title: "Stereonism 1.10.13",
+    summary:
+      "Video musik resmi kini menggantikan sampul di layar Sedang Diputar, lengkap dengan pilihan Sampul/MV dan geser lirik per lagu.",
+  },
+  {
+    date: "2026-12-27",
+    product: "paws",
+    title: "Paws jadi open source",
+    summary: "Kode Paws diterbitkan publik di GitHub dengan lisensi MIT, sinkron dengan versi yang berjalan.",
+  },
+  {
+    date: "2026-12-24",
+    product: "deepclone",
+    title: "DeepClone live",
+    summary:
+      "Simulasi perilaku konsumen Indonesia kini live di deepclone.meowlabs.id, dengan halaman publik yang ringkas dan tombol Coba simulasi.",
+  },
+  {
     date: "2026-12-12",
     product: "herd",
     title: "Universal Herd v0.5.0",

@@ -10,11 +10,11 @@ export function HomeHero() {
         <div className="lg:col-span-6">
           <p className="ml-eyebrow ml-rise text-ink-muted">Studio teknologi independen</p>
           <h1 className="ml-lift mt-6 font-display [--ml-delay:80ms] text-[clamp(2.75rem,6.4vw,5.25rem)] leading-[0.95] tracking-tight text-ink">
-            Kami membangun teknologi untuk Indonesia yang <em className="text-forest">lebih maju.</em>
+            Bisnis jalan, website dan sistemnya <em className="text-forest">tertinggal?</em>
           </h1>
           <p className="ml-lift mt-7 max-w-md text-pretty text-lg leading-relaxed text-ink-muted [--ml-delay:160ms]">
-            Website, aplikasi, dan sistem AI untuk bisnis dan institusi, dikerjakan dari Semarang. Website UMKM mulai
-            Rp500 ribu.
+            Meow Labs membangun website, aplikasi, dan sistem AI untuk bisnis dan institusi dari Semarang. Website
+            UMKM mulai Rp500 ribu, konsultasi awal gratis.
           </p>
           <div className="ml-rise mt-9 flex flex-col gap-3 sm:flex-row [--ml-delay:240ms]">
             <a
