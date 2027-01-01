@@ -1,7 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Archivo, IBM_Plex_Mono, Inter, Newsreader } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import "./globals.css"
 import ClientComponents from "../components/client-components"
@@ -28,12 +27,14 @@ const newsreader = Newsreader({
   subsets: ["latin"],
   style: ["normal", "italic"],
   variable: "--font-newsreader",
+  preload: false,
 })
 
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-plex-mono",
+  preload: false,
 })
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://meowlabs.id"
@@ -206,7 +207,6 @@ export default function RootLayout({
             <ClientComponents />
           </Suspense>
           <Suspense fallback={null}>{children}</Suspense>
-          <Analytics />
         </UiPreferencesProvider>
       </body>
     </html>

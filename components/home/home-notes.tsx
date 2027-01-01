@@ -13,7 +13,7 @@ export function HomeNotes() {
               Yang kami pelajari dari lapangan.
             </h2>
           </div>
-          <Link href="/blog" className="inline-flex items-center gap-1 text-sm text-ink hover:underline">
+          <Link href="/blog" className="inline-flex min-h-11 items-center gap-1 text-sm text-ink hover:underline">
             Semua catatan
             <ArrowUpRight className="h-4 w-4" />
           </Link>

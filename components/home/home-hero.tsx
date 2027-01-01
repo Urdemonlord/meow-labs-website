@@ -44,7 +44,7 @@ export function HomeHero() {
             <PlusMark className="ml-svg-spin absolute -left-8 bottom-16 hidden h-5 w-5 text-ink sm:block" />
             <div className="relative aspect-[64/56] overflow-hidden rounded-[4px] border-2 border-ink shadow-[8px_8px_0_0_var(--ink)]">
               <Image
-                src="/art/hero-cat.webp"
+                src="/art/hero-cat-1120.webp"
                 alt="Maskot kucing Meow Labs sedang ngoding di depan laptop"
                 fill
                 preload
@@ -62,7 +62,7 @@ export function HomeHero() {
           </div>
           <div
             aria-hidden="true"
-            className="ml-label mx-auto mt-10 flex max-w-[560px] justify-between gap-4 text-[0.65rem] text-ink-muted"
+            className="ml-label mx-auto mt-10 flex max-w-[560px] justify-between gap-4 text-xs text-ink-muted"
           >
             <span>Teknologi · Kreativitas · Dampak nyata</span>
             <span>-7.0051° S, 110.4381° E</span>
