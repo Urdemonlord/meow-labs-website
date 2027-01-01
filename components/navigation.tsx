@@ -74,13 +74,13 @@ export function Navigation() {
   return (
     <nav className="sticky top-0 z-50 border-b border-rule bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
       <div className="ml-container flex h-16 items-center justify-between gap-6">
-        <Link href="/" aria-label="MeowLabs, ke beranda" className="shrink-0">
+        <Link href="/" aria-label="MeowLabs, ke beranda" className="inline-flex min-h-11 shrink-0 items-center">
           <BrandLogo size={30} preload />
         </Link>
 
         <div className="hidden items-center gap-6 lg:flex">
           {navItems.map((item) => (
-            <Link key={item.label} href={item.href} className="ml-underline pb-0.5 text-sm text-ink">
+            <Link key={item.label} href={item.href} className="ml-underline inline-flex min-h-11 items-center text-sm text-ink">
               {item.label}
             </Link>
           ))}
@@ -93,7 +93,7 @@ export function Navigation() {
             rel="noopener noreferrer"
             className={
               pathname === "/"
-                ? "ml-underline hidden items-center gap-2 pb-0.5 text-sm font-medium text-ink sm:inline-flex"
+                ? "ml-underline hidden min-h-11 items-center gap-2 text-sm font-medium text-ink sm:inline-flex"
                 : "hidden items-center gap-2 rounded-[3px] bg-ink px-4 py-2.5 text-sm font-medium text-paper-light transition-colors hover:bg-ink/85 sm:inline-flex"
             }
           >
@@ -107,7 +107,7 @@ export function Navigation() {
             aria-label={isMenuOpen ? "Tutup menu" : "Buka menu"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] text-ink hover:bg-muted lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[3px] text-ink hover:bg-muted lg:hidden"
           >
             {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

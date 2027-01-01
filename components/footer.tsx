@@ -51,10 +51,10 @@ export function Footer() {
         {columns.map((column) => (
           <div key={column.title} className="md:col-span-2">
             <h2 className="ml-eyebrow text-ink-muted">{column.title}</h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-2 text-sm">
               {column.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="hover:underline">
+                  <Link href={link.href} className="flex min-h-11 items-center hover:underline">
                     {link.label}
                   </Link>
                 </li>
@@ -65,20 +65,20 @@ export function Footer() {
 
         <div className="md:col-span-3">
           <h2 className="ml-eyebrow text-ink-muted">Kontak</h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          <ul className="mt-2 text-sm">
             <li>
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:underline">
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center hover:underline">
                 WhatsApp {MEOWLABS_ADMIN_PHONE_DISPLAY}
               </a>
             </li>
             <li>
-              <a href="mailto:admin@meowlabs.id" className="hover:underline">
+              <a href="mailto:admin@meowlabs.id" className="flex min-h-11 items-center hover:underline">
                 admin@meowlabs.id
               </a>
             </li>
             {socials.map((social) => (
               <li key={social.href}>
-                <a href={social.href} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                <a href={social.href} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center hover:underline">
                   {social.label} @meowlabs.id
                 </a>
               </li>
@@ -91,10 +91,10 @@ export function Footer() {
         <div className="ml-container flex flex-col gap-3 py-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {currentYear} MeowLabs. Semarang, Indonesia.</p>
           <div className="flex gap-6">
-            <Link href="/kebijakan-privasi" className="hover:text-ink">
+            <Link href="/kebijakan-privasi" className="inline-flex min-h-11 items-center hover:text-ink">
               Kebijakan Privasi
             </Link>
-            <Link href="/syarat-ketentuan" className="hover:text-ink">
+            <Link href="/syarat-ketentuan" className="inline-flex min-h-11 items-center hover:text-ink">
               Syarat & Ketentuan
             </Link>
           </div>

@@ -16,7 +16,7 @@ export function HomeManifesto() {
           </p>
           <Link
             href="/about"
-            className="mt-8 inline-flex items-center gap-2 border-b border-paper-light/40 pb-1 text-sm hover:border-paper-light"
+            className="mt-6 inline-flex min-h-11 items-center gap-2 border-b border-paper-light/40 text-sm hover:border-paper-light"
           >
             Tentang MeowLabs
             <ArrowUpRight className="h-4 w-4" />
@@ -25,7 +25,7 @@ export function HomeManifesto() {
         <div className="relative lg:col-span-6">
           <div className="relative ml-auto aspect-[3/4] w-full max-w-[440px] overflow-hidden rounded-[4px] border-2 border-paper-light/60 shadow-[8px_8px_0_0_var(--vermilion)]">
             <Image
-              src="/art/manifesto-cat.webp"
+              src="/art/manifesto-cat-880.webp"
               alt="Maskot kucing Meow Labs duduk di depan candi"
               fill
               loading="lazy"

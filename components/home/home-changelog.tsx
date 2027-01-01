@@ -18,7 +18,7 @@ export function HomeChangelog() {
               Terus dikerjakan, terus dirilis.
             </h2>
           </div>
-          <Link href="/changelog" className="inline-flex items-center gap-1 text-sm text-ink hover:underline">
+          <Link href="/changelog" className="inline-flex min-h-11 items-center gap-1 text-sm text-ink hover:underline">
             Semua pembaruan
             <ArrowUpRight className="h-4 w-4" />
           </Link>

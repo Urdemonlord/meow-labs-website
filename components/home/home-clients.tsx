@@ -37,7 +37,7 @@ export function HomeClients() {
 
         <div className="mt-20 flex items-end justify-between gap-6 border-b border-ink pb-5">
           <h3 className="ml-label text-ink-muted">Karya pilihan</h3>
-          <Link href="/karya" className="inline-flex items-center gap-1 text-sm text-ink hover:underline">
+          <Link href="/karya" className="inline-flex min-h-11 items-center gap-1 text-sm text-ink hover:underline">
             Semua karya
             <ArrowUpRight className="h-4 w-4" />
           </Link>

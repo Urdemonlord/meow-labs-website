@@ -83,10 +83,10 @@ export function HomeCapabilities() {
               <h3 className="mt-4 text-xl font-medium text-ink">{capability.title}</h3>
               <p className="mt-3 flex-1 text-pretty leading-relaxed text-ink-muted">{capability.body}</p>
               {capability.price && <p className="ml-label mt-6 text-forest">{capability.price}</p>}
-              <ul className="mt-4 space-y-2 text-sm">
+              <ul className="mt-2 text-sm">
                 {capability.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="inline-flex items-center gap-1 text-ink hover:underline">
+                    <Link href={link.href} className="inline-flex min-h-11 items-center gap-1 text-ink hover:underline">
                       {link.label}
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </Link>
